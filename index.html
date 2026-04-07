@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>كيف تصل مجلتك للعالمية والفهرسة الدولية | مجلة تدبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #070E1A;
+  --bg2:    #0C1729;
+  --bg3:    #111F36;
+  --line:   rgba(255,255,255,.07);
+  --navy:   #1A3460;
+  --blue:   #1D4ED8;
+  --azure:  #3B82F6;
+  --ice:    #60A5FA;
+  --mint:   #34D399;
+  --gold:   #FBBF24;
+  --amber:  #F59E0B;
+  --rose:   #FB7185;
+  --violet: #A78BFA;
+  --white:  #F8FAFF;
+  --muted:  #64748B;
+  --r:12px;
+  --rr:20px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--bg);color:var(--white);overflow:hidden;height:100vh;width:100vw;cursor:default}
+
+/* GRAIN overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.4}
+
+/* PROGRESS BAR */
+#pbar{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--azure),var(--mint),var(--gold));transform-origin:left;z-index:999;transition:transform .25s}
+
+/* SLIDE ENGINE */
+#deck{width:100%;height:100%;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(.97) translateY(10px);transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}
+.slide.active{opacity:1;pointer-events:all;transform:scale(1) translateY(0)}
+.slide.exit{opacity:0;transform:scale(1.03) translateY(-10px)}
+
+/* SLIDE LAYOUTS */
+.sl-wrap{width:100%;height:100%;display:flex;flex-direction:column}
+.sl-top{flex-shrink:0;padding:20px 52px 16px;display:flex;align-items:center;gap:12px}
+.sl-content{flex:1;padding:0 52px 16px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.sl-bar{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:36px}
+.sl-title{font-size:clamp(18px,2.6vw,28px);font-weight:900;line-height:1.25}
+.sl-sub{font-size:12px;opacity:.6;margin-top:3px}
+.sl-foot{flex-shrink:0;padding:8px 52px;font-size:12px;display:flex;align-items:center;gap:7px;border-top:1px solid var(--line)}
+
+/* NAV */
+#nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(7,14,26,.9);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:40px;padding:8px 16px;z-index:900}
+.nbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);background:transparent;color:var(--white);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Cairo',sans-serif}
+.nbtn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.nbtn:disabled{opacity:.3;cursor:not-allowed}
+.ndots{display:flex;gap:4px;align-items:center}
+.ndot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s}
+.ndot.on{background:var(--ice);width:16px;border-radius:2px}
+#ncnt{font-size:11px;color:rgba(255,255,255,.4);min-width:44px;text-align:center}
+
+/* HUD */
+#hud-left{position:fixed;top:14px;right:18px;display:flex;align-items:center;gap:8px;z-index:900}
+.hud-pill{padding:5px 12px;border-radius:20px;font-size:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif}
+.hud-pill:hover{background:rgba(29,78,216,.3);color:var(--ice);border-color:rgba(96,165,250,.3)}
+
+/* CARD SYSTEM */
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r);transition:all .25s}
+.card:hover{background:rgba(255,255,255,.07);border-color:rgba(96,165,250,.25);transform:translateY(-2px)}
+.card-p{padding:16px 18px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* STAT */
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center}
+.stat-n{font-size:clamp(24px,3vw,38px);font-weight:900;line-height:1;margin-bottom:4px}
+.stat-l{font-size:11px;opacity:.6;line-height:1.4}
+
+/* CHIP LIST */
+.chips{display:flex;flex-direction:column;gap:7px}
+.chip{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px;font-size:12.5px;line-height:1.55;transition:background .2s}
+.chip:hover{background:rgba(255,255,255,.07)}
+.cdot{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;flex-shrink:0;margin-top:1px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;background:rgba(255,255,255,.025);border-radius:var(--r);overflow:hidden}
+.tbl th{padding:11px 14px;font-size:11.5px;font-weight:800;background:rgba(29,78,216,.5);text-align:right}
+.tbl td{padding:10px 14px;font-size:12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+.tbl tr:last-child td{border:none}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.tbl tr:hover td{background:rgba(96,165,250,.05)}
+
+/* TIMELINE */
+.tl{position:relative;padding-right:24px}
+.tl::before{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--mint),var(--azure),rgba(29,78,216,.1))}
+.tl-row{position:relative;padding-right:22px;padding-bottom:20px}
+.tl-dot{position:absolute;right:-6px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg)}
+.tl-yr{font-size:10px;font-weight:800;color:var(--mint);letter-spacing:.5px;margin-bottom:2px}
+.tl-ttl{font-size:14px;font-weight:800;margin-bottom:3px}
+.tl-body{font-size:12px;opacity:.7;line-height:1.65}
+
+/* STEPS */
+.steps{display:flex;gap:0;align-items:stretch}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;top:25px;left:-50%;width:100%;height:1.5px;background:linear-gradient(90deg,var(--azure),rgba(96,165,250,.1));z-index:0}
+.step-c{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;position:relative;z-index:1;margin-bottom:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.step-box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center;width:100%}
+.step-t{font-size:12.5px;font-weight:800;margin-bottom:4px}
+.step-b{font-size:11px;opacity:.65;line-height:1.6}
+
+/* ACCORDION */
+.acc-wrap{display:flex;flex-direction:column;gap:6px}
+.acc-i{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.acc-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;gap:10px;transition:background .2s}
+.acc-h:hover{background:rgba(255,255,255,.06)}
+.acc-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.acc-t{font-size:13px;font-weight:700}
+.acc-s{font-size:11px;opacity:.55;margin-top:1px}
+.acc-arr{font-size:10px;opacity:.4;transition:transform .3s;flex-shrink:0}
+.acc-i.open .acc-arr{transform:rotate(180deg)}
+.acc-bd{display:none;padding:0 14px 13px;border-top:1px solid var(--line)}
+.acc-i.open .acc-bd{display:block;padding-top:12px}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700}
+
+/* BAR */
+.bar-track{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;border-radius:3px;transition:width .6s}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.slide.active .a1{animation:fadeUp .45s .05s both}
+.slide.active .a2{animation:fadeUp .45s .12s both}
+.slide.active .a3{animation:fadeUp .45s .20s both}
+.slide.active .a4{animation:fadeUp .45s .28s both}
+.slide.active .a5{animation:fadeUp .45s .36s both}
+.slide.active .a6{animation:fadeUp .45s .44s both}
+
+/* PANEL SYSTEM */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:950}
+#overlay.on{display:block}
+.panel{position:fixed;top:0;right:-500px;width:480px;height:100vh;background:var(--bg2);z-index:1000;display:flex;flex-direction:column;transition:right .4s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 50px rgba(0,0,0,.4);border-right:1px solid var(--line)}
+.panel.w560{width:540px;right:-560px}
+.panel.open{right:0}
+.ph{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;border-bottom:1px solid var(--line)}
+.ph-t{font-size:16px;font-weight:800}
+.ph-s{font-size:11px;opacity:.6;margin-top:2px}
+.px{width:30px;height:30px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.px:hover{background:rgba(255,255,255,.18)}
+.pb{flex:1;overflow-y:auto;padding:16px;color:var(--white);font-family:'Cairo',sans-serif}
+
+/* TABS */
+.tabs{display:flex;background:rgba(0,0,0,.2);flex-shrink:0;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:10px 6px;border:none;background:transparent;font-size:11.5px;font-family:'Cairo',sans-serif;color:rgba(255,255,255,.45);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab.on{color:var(--ice);border-bottom-color:var(--ice);font-weight:700}
+.tpane{display:none;flex:1;overflow-y:auto}
+.tpane.on{display:flex;flex-direction:column}
+
+/* INPUT */
+.inp,.ta{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:12.5px;font-family:'Cairo',sans-serif;color:var(--white);background:rgba(255,255,255,.04);text-align:right;transition:border-color .2s}
+.inp:focus,.ta:focus{outline:none;border-color:var(--azure)}
+.ta{height:68px;resize:none}
+.inp{margin-bottom:9px}
+
+/* BUTTONS */
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .25s;margin-top:5px}
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--azure));color:#fff}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(29,78,216,.4)}
+.btn-s{padding:6px 13px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;font-size:11.5px;font-family:'Cairo',sans-serif;color:rgba(255,255,255,.65);cursor:pointer;transition:all .2s}
+.btn-s:hover{background:rgba(255,255,255,.12)}
+
+/* QUIZ */
+.qcard{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:12px}
+.qnum{width:24px;height:24px;border-radius:6px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.qtxt{font-size:13px;font-weight:700;line-height:1.6;margin-bottom:10px}
+.obt{width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);font-size:12px;font-family:'Cairo',sans-serif;color:#fff;cursor:pointer;text-align:right;transition:all .2s;margin-bottom:5px}
+.obt:hover{border-color:var(--ice);background:rgba(96,165,250,.08)}
+.obt.ok{border-color:var(--mint);background:rgba(52,211,153,.15)}
+.obt.no{border-color:var(--rose);background:rgba(251,113,133,.12)}
+.qfb{margin-top:7px;padding:7px 11px;border-radius:8px;font-size:11.5px;display:none;line-height:1.55}
+.qfb.ok{background:rgba(52,211,153,.12);color:#6EE7B7}
+.qfb.no{background:rgba(251,113,133,.1);color:#FCA5A5}
+.prog-t{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--blue),var(--ice));border-radius:2px;transition:width .4s}
+
+/* RESULT */
+.res-c{text-align:center;padding:12px 6px}
+.res-e{font-size:50px;margin-bottom:8px}
+.res-s{font-size:42px;font-weight:900;color:var(--ice)}
+.res-m{font-size:13px;opacity:.7;margin:8px 0 14px;line-height:1.6}
+.res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+.res-b{background:rgba(255,255,255,.05);border-radius:9px;padding:11px;text-align:center}
+.res-n{font-size:20px;font-weight:900}
+.res-l{font-size:10.5px;opacity:.55}
+.cmp-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:16px;font-size:12.5px;font-weight:700;margin:8px 0}
+
+/* IMPACT */
+.imp-row{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px}
+.imp-lbl{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.stars{display:flex;gap:4px}
+.str{width:32px;height:32px;border-radius:7px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;color:rgba(255,255,255,.4);font-family:'Cairo',sans-serif}
+.str:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.1)}
+.str.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+
+/* FEED */
+.empty{text-align:center;padding:28px;font-size:12.5px;opacity:.45}
+.fi{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:6px;animation:fadeUp .3s both}
+.fi-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.fi-n{font-size:11.5px;font-weight:700;color:var(--ice)}
+.fi-t{font-size:10.5px;background:rgba(96,165,250,.1);color:var(--ice);padding:2px 7px;border-radius:8px}
+.fi-x{font-size:12px;line-height:1.55}
+.lbtn{margin-top:4px;padding:3px 9px;background:transparent;border:1px solid var(--line);border-radius:7px;font-size:11px;cursor:pointer;color:rgba(255,255,255,.45);transition:all .2s;font-family:'Cairo',sans-serif}
+.lbtn:hover,.lbtn.on{background:rgba(251,113,133,.1);border-color:var(--rose);color:var(--rose)}
+
+/* EMOJI */
+.eg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.eb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer;font-size:22px;transition:all .2s;font-family:'Cairo',sans-serif}
+.eb span{font-size:10px;color:rgba(255,255,255,.5)}
+.eb:hover{border-color:var(--ice);background:rgba(96,165,250,.08);transform:scale(1.04)}
+
+/* POLL */
+.popt{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:rgba(255,255,255,.035);font-size:12px;font-family:'Cairo',sans-serif;color:#fff;cursor:pointer;text-align:right;transition:all .2s;margin-bottom:5px}
+.popt:hover{border-color:var(--ice)}
+.popt.voted{background:rgba(96,165,250,.12);border-color:var(--ice);font-weight:700}
+
+/* TRAINER */
+.tstat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.tstat-n{font-size:28px;font-weight:900;color:var(--ice)}
+.tstat-l{font-size:10.5px;opacity:.5}
+.ttab{display:none;flex:1;overflow-y:auto;padding:13px}
+.ttab.on{display:block}
+
+/* NOTIF */
+#notif{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--bg3),#1A3060);color:#fff;padding:12px 22px;border-radius:12px;font-size:13px;font-family:'Cairo',sans-serif;z-index:9999;display:none;box-shadow:0 8px 32px rgba(29,78,216,.4);max-width:380px;text-align:center;border:1px solid rgba(96,165,250,.2)}
+
+/* TOAST */
+#toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center}
+.toast{padding:8px 18px;border-radius:18px;font-size:12px;font-family:'Cairo',sans-serif;font-weight:600;animation:fadeUp .3s both;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.toast.ok{background:var(--mint);color:var(--bg)}
+.toast.inf{background:var(--blue);color:#fff}
+.toast.wrn{background:var(--amber);color:var(--bg)}
+
+/* FAB */
+#fab{position:fixed;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:890}
+.fab{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(7,14,26,.85);border:1px solid rgba(96,165,250,.18);border-radius:11px;padding:8px 8px 6px;cursor:pointer;transition:all .25s;color:#fff;min-width:48px;backdrop-filter:blur(10px)}
+.fab:hover{background:var(--blue);border-color:var(--azure);transform:translateX(4px) scale(1.05)}
+.fab-i{font-size:18px}
+.fab-l{font-size:9px;color:rgba(255,255,255,.55);font-family:'Cairo',sans-serif}
+
+/* TRAINER BAR */
+#tbar{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:rgba(7,14,26,.95);backdrop-filter:blur(24px);border:1px solid rgba(96,165,250,.18);border-radius:14px;padding:11px 20px;z-index:800;opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;direction:rtl;font-family:'Cairo',sans-serif}
+#tbar.show{opacity:1;pointer-events:all}
+.tbar-in{display:flex;align-items:center;gap:13px}
+.tbar-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--azure));display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(96,165,250,.35);flex-shrink:0}
+.tbar-name{font-size:15px;font-weight:900;color:var(--ice)}
+.tbar-role{font-size:11px;opacity:.7;margin-top:1px}
+.tbar-cert{display:inline-flex;align-items:center;gap:4px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:var(--gold);border-radius:16px;padding:3px 10px;font-size:10.5px;font-weight:700;margin-top:4px}
+.tbar-pills{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.tbar-pill{display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:16px;font-size:10.5px;font-weight:700;border:1px solid}
+#tbar-btn{position:fixed;bottom:18px;right:72px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:6px 12px;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;z-index:900;font-family:'Cairo',sans-serif;transition:all .2s}
+#tbar-btn:hover{background:rgba(29,78,216,.3);color:var(--ice)}
+
+/* COLOR UTILS */
+.c-ice{color:var(--ice)} .c-mint{color:var(--mint)} .c-gold{color:var(--gold)}
+.c-rose{color:var(--rose)} .c-violet{color:var(--violet)} .c-amber{color:var(--amber)}
+.bg-blue{background:var(--blue)} .bg-azure{background:var(--azure)}
+.bg-mint{background:var(--mint)} .bg-gold{background:var(--gold)}
+.bg-rose{background:var(--rose)} .bg-violet{background:var(--violet)}
+.bg-amber{background:var(--amber)}
+
+/* header gradients */
+.hdr-blue{background:linear-gradient(135deg,rgba(29,78,216,.6),rgba(59,130,246,.3))}
+.hdr-mint{background:rgba(52,211,153,.2)}
+.hdr-gold{background:rgba(251,191,36,.18)}
+.hdr-rose{background:rgba(251,113,133,.2)}
+.hdr-violet{background:rgba(167,139,250,.2)}
+</style>
+</head>
+<body>
+
+<div id="pbar"></div>
+
+<!-- HUD -->
+<div id="hud-left">
+  <div class="hud-pill" id="slide-lbl">1 / 18</div>
+  <button class="hud-pill" onclick="toggleFS()">⛶ ملء الشاشة</button>
+</div>
+
+<!-- DECK ══════════════════════════════════════════════════════ -->
+<div id="deck">
+
+<!-- S1 TITLE ══════════════════════════ -->
+<div class="slide active" id="s1" style="background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(29,78,216,.25) 0%,transparent 60%),linear-gradient(160deg,#070E1A 0%,#0C1729 100%)">
+  <div class="sl-wrap">
+    <div style="flex:1;display:grid;grid-template-columns:1fr 280px">
+      <div style="padding:44px 60px;display:flex;flex-direction:column;justify-content:center">
+        <div class="a1" style="display:inline-flex;align-items:center;gap:7px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.22);border-radius:26px;padding:5px 14px;font-size:11.5px;color:var(--ice);margin-bottom:20px;width:fit-content">📰 حقيبة تدريبية متكاملة · 2026</div>
+        <h1 class="a2" style="font-size:clamp(26px,4vw,50px);font-weight:900;line-height:1.2;margin-bottom:10px">كيف تصل<br><span class="c-ice">مجلتك للعالمية</span><br><span class="c-gold">والفهرسة الدولية؟</span></h1>
+        <p class="a3" style="font-size:13.5px;color:rgba(255,255,255,.55);max-width:440px;line-height:1.75;margin-bottom:26px">من المجلة المحلية إلى Scopus و Web of Science — خارطة طريق شاملة لرؤساء التحرير والمحررين</p>
+        <div class="a4" style="display:flex;gap:16px;margin-bottom:24px">
+          <div style="font-size:12px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block"></span>18 شريحة</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block"></span>45-60 دقيقة</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:var(--rose);display:inline-block"></span>تفاعلي كامل</div>
+        </div>
+        <div class="a5" style="display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 16px;width:fit-content">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--azure));display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(96,165,250,.3)">🎓</div>
+          <div>
+            <div style="font-size:14px;font-weight:900">أ. مصطفى محمود</div>
+            <div style="font-size:11px;color:var(--ice);margin-top:2px">مدرب دولي معتمد · خبرة 15 عاماً</div>
+            <div style="font-size:10.5px;opacity:.45;margin-top:1px">مكتب خبرات طيبة · مجلة تدبر · المدينة المنورة</div>
+          </div>
+        </div>
+      </div>
+      <div class="a6" style="background:rgba(255,255,255,.025);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:28px 20px;gap:10px">
+        <div style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px;text-align:center">القواعد المشمولة</div>
+        <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.18);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:7px;background:rgba(52,211,153,.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:var(--mint);flex-shrink:0">Do</div><div><div style="font-size:12.5px;font-weight:700">DOAJ</div><div style="font-size:10.5px;opacity:.5">الوصول المفتوح</div></div></div>
+        <div style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.16);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:7px;background:rgba(96,165,250,.15);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--ice);flex-shrink:0">EB</div><div><div style="font-size:12.5px;font-weight:700">EBSCO</div><div style="font-size:10.5px;opacity:.5">قاعدة بيانات عالمية</div></div></div>
+        <div style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.16);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:7px;background:rgba(251,191,36,.15);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--gold);flex-shrink:0">Sc</div><div><div style="font-size:12.5px;font-weight:700">Scopus</div><div style="font-size:10.5px;opacity:.5">أكبر قاعدة اقتباسات</div></div></div>
+        <div style="background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.16);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:7px;background:rgba(251,113,133,.15);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--rose);flex-shrink:0">WS</div><div><div style="font-size:12.5px;font-weight:700">Web of Science</div><div style="font-size:10.5px;opacity:.5">الأعرق والأصعب</div></div></div>
+        <div style="background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.16);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:7px;background:rgba(167,139,250,.15);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--violet);flex-shrink:0">IF</div><div><div style="font-size:12.5px;font-weight:700">Impact Factor</div><div style="font-size:10.5px;opacity:.5">معامل التأثير</div></div></div>
+      </div>
+    </div>
+    <div style="height:2.5px;background:linear-gradient(90deg,var(--blue),var(--ice),var(--mint),var(--gold));flex-shrink:0"></div>
+  </div>
+</div>
+
+<!-- S2 WHY ══════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-blue"><div class="sl-bar bg-ice"></div><div><div class="sl-title">لماذا الفهرسة الدولية؟</div><div class="sl-sub">الفرق الحقيقي بين مجلة محلية ومجلة عالمية</div></div></div>
+    <div class="sl-content">
+      <div class="g4 a1">
+        <div class="stat"><div class="stat-n c-ice">×10</div><div class="stat-l">زيادة في الاقتباسات بعد الفهرسة</div></div>
+        <div class="stat"><div class="stat-n c-gold">+70%</div><div class="stat-l">ارتفاع في تقديمات الباحثين</div></div>
+        <div class="stat"><div class="stat-n c-mint">4-7</div><div class="stat-l">سنوات رحلة الفهرسة الكاملة</div></div>
+        <div class="stat"><div class="stat-n c-rose">85%</div><div class="stat-l">مجلات تُرفض أول تقديم</div></div>
+      </div>
+      <div class="g2 a2">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--mint);margin-bottom:9px">✦ ماذا تكسب بالفهرسة؟</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>مصداقية علمية عالمية — يثق بها الباحثون في 200+ دولة</span></div>
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>انتشار واسع — تُقرأ أبحاثك في جامعات العالم الكبرى</span></div>
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>جذب باحثين دوليين متميزين للنشر في مجلتك</span></div>
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>اعتراف مؤسسي — تُحتسب في ترقيات أكاديمية</span></div>
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>فرص تمويل بحثي أكبر من المنح الدولية</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--rose);margin-bottom:9px">✦ ماذا تخسر بغيابها؟</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-rose">✗</div><span>أبحاث ممتازة لا يقرأها أحد خارج حدودك</span></div>
+            <div class="chip"><div class="cdot bg-rose">✗</div><span>صعوبة استقطاب باحثين ومحكّمين دوليين</span></div>
+            <div class="chip"><div class="cdot bg-rose">✗</div><span>لا تُحتسب في تصنيفات الجامعات العالمية</span></div>
+            <div class="chip"><div class="cdot bg-rose">✗</div><span>محدودية أثر البحث العربي على العالم</span></div>
+            <div class="chip"><div class="cdot bg-rose">✗</div><span>فرص تمويل أقل للباحثين الناشرين فيها</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(96,165,250,.07);color:var(--ice)"><span>💡</span><strong>الفهرسة ليست رفاهية — هي مسؤولية تجاه الباحث العربي والعلم الإنساني</strong></div>
+  </div>
+</div>
+
+<!-- S3 MAP ══════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="sl-wrap">
+    <div class="sl-top" style="background:linear-gradient(135deg,rgba(29,78,216,.5),rgba(59,130,246,.25))"><div class="sl-bar bg-gold"></div><div><div class="sl-title">خريطة قواعد الفهرسة الدولية</div><div class="sl-sub">من الأسهل للأصعب — استراتيجية التدرج الذكي</div></div></div>
+    <div class="sl-content">
+      <table class="tbl a1">
+        <thead><tr><th>القاعدة</th><th>الصعوبة</th><th>المدة</th><th>المتطلب الرئيسي</th><th>Impact Factor</th><th>الأولوية</th></tr></thead>
+        <tbody>
+          <tr><td><strong class="c-mint">DOAJ</strong></td><td><span class="badge" style="background:rgba(52,211,153,.12);color:var(--mint)">🟢 سهل</span></td><td>3-6 أشهر</td><td>OA كامل + ISSN + سياسات</td><td>❌</td><td><span class="badge" style="background:rgba(96,165,250,.12);color:var(--ice)">① ابدأ هنا</span></td></tr>
+          <tr><td><strong class="c-ice">EBSCO</strong></td><td><span class="badge" style="background:rgba(96,165,250,.1);color:var(--ice)">🔵 متوسط</span></td><td>6-12 شهراً</td><td>جودة محتوى + انتظام</td><td>❌</td><td><span class="badge" style="background:rgba(251,191,36,.1);color:var(--gold)">② الثاني</span></td></tr>
+          <tr><td><strong class="c-gold">ESCI (WoS)</strong></td><td><span class="badge" style="background:rgba(251,191,36,.1);color:var(--gold)">🟡 متقدم</span></td><td>12-24 شهراً</td><td>نشر مرتفع + ثبات</td><td>❌</td><td><span class="badge" style="background:rgba(251,113,133,.1);color:var(--rose)">③ الثالث</span></td></tr>
+          <tr><td><strong style="color:#FF9055">Scopus</strong></td><td><span class="badge" style="background:rgba(255,144,85,.1);color:#FF9055">🟠 صعب</span></td><td>18-36 شهراً</td><td>تأثير موثق + هيئة دولية</td><td>CiteScore ✅</td><td><span class="badge" style="background:rgba(255,144,85,.1);color:#FF9055">④ الرابع</span></td></tr>
+          <tr><td><strong class="c-rose">SCIE/SSCI</strong></td><td><span class="badge" style="background:rgba(251,113,133,.1);color:var(--rose)">🔴 صعب جداً</span></td><td>3-7 سنوات</td><td>IF موثق + اقتباسات عالية</td><td>IF ✅</td><td><span class="badge" style="background:rgba(251,113,133,.12);color:var(--rose)">⑤ الهدف</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sl-foot" style="background:rgba(251,191,36,.08);color:var(--gold)"><span>⚡</span><strong>DOAJ أولاً → EBSCO → ESCI → Scopus → WoS SCIE — كل مرحلة تُقوّي التالية</strong></div>
+  </div>
+</div>
+
+<!-- S4 CORE REQ ══════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-mint"><div class="sl-bar bg-mint"></div><div><div class="sl-title">المتطلبات الجوهرية لكل مجلة</div><div class="sl-sub">الأسس التي لا تُبنى فهرسة بدونها</div></div></div>
+    <div class="sl-content">
+      <div class="g3 a1">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--mint);margin-bottom:9px;display:flex;align-items:center;gap:7px"><span style="width:26px;height:26px;border-radius:7px;background:rgba(52,211,153,.15);display:flex;align-items:center;justify-content:center">📋</span>الهوية والشكليات</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-mint">1</div><span>ISSN مطبوع + إلكتروني (e-ISSN)</span></div>
+            <div class="chip"><div class="cdot bg-mint">2</div><span>DOI لكل مقال عبر CrossRef</span></div>
+            <div class="chip"><div class="cdot bg-mint">3</div><span>موقع إلكتروني احترافي مستقل</span></div>
+            <div class="chip"><div class="cdot bg-mint">4</div><span>نطاق خاص (.com / .org)</span></div>
+            <div class="chip"><div class="cdot bg-mint">5</div><span>بيانات الاتصال والعنوان كاملة</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--ice);margin-bottom:9px;display:flex;align-items:center;gap:7px"><span style="width:26px;height:26px;border-radius:7px;background:rgba(96,165,250,.12);display:flex;align-items:center;justify-content:center">⚖️</span>معايير الجودة</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-azure">1</div><span>تحكيم مزدوج التعمية Double Blind</span></div>
+            <div class="chip"><div class="cdot bg-azure">2</div><span>سياسة نشر وأخلاقيات معلنة</span></div>
+            <div class="chip"><div class="cdot bg-azure">3</div><span>هيئة تحرير دولية 20%+</span></div>
+            <div class="chip"><div class="cdot bg-azure">4</div><span>انتظام الإصدار المُعلَن</span></div>
+            <div class="chip"><div class="cdot bg-azure">5</div><span>ملخصات + كلمات مفتاحية بالإنجليزية</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:7px"><span style="width:26px;height:26px;border-radius:7px;background:rgba(251,191,36,.12);display:flex;align-items:center;justify-content:center">🌍</span>الانتشار والوصول</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-gold">1</div><span>وصول مفتوح كامل Open Access</span></div>
+            <div class="chip"><div class="cdot bg-gold">2</div><span>ترخيص Creative Commons CC BY</span></div>
+            <div class="chip"><div class="cdot bg-gold">3</div><span>حفظ رقمي LOCKSS/CLOCKSS</span></div>
+            <div class="chip"><div class="cdot bg-gold">4</div><span>ملف مجلة باللغتين عربي/إنجليزي</span></div>
+            <div class="chip"><div class="cdot bg-gold">5</div><span>نسخ XML/PDF لكل مقال</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(52,211,153,.07);color:var(--mint)"><span>📌</span><span>غياب أي من هذه المتطلبات = رفض فوري من أي قاعدة فهرسة دولية</span></div>
+  </div>
+</div>
+
+<!-- S5 DOAJ ══════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-mint"><div class="sl-bar bg-gold"></div><div><div class="sl-title c-mint">DOAJ — البوابة الأولى للعالمية</div><div class="sl-sub">Directory of Open Access Journals · مجاني · الخطوة الأذكى</div></div></div>
+    <div class="sl-content">
+      <div class="steps a1">
+        <div class="step"><div class="step-c bg-blue">١</div><div class="step-box"><div class="step-t">التسجيل</div><div class="step-b">حساب في doaj.org وتعبئة استمارة كاملة باللغتين</div></div></div>
+        <div class="step"><div class="step-c bg-azure">٢</div><div class="step-box"><div class="step-t">تطبيق المعايير</div><div class="step-b">ISSN + OA كامل + CC License + سياسة تحكيم موثّقة</div></div></div>
+        <div class="step"><div class="step-c bg-gold" style="background:var(--gold)">٣</div><div class="step-box"><div class="step-t">المراجعة</div><div class="step-b">فريق DOAJ يراجع 88 معياراً — رد خلال 3-6 أشهر</div></div></div>
+        <div class="step"><div class="step-c bg-mint" style="background:var(--mint)">٤</div><div class="step-box"><div class="step-t">الختم الذهبي</div><div class="step-b">DOAJ Seal = أعلى مستوى OA — يفتح أبواب Scopus</div></div></div>
+        <div class="step"><div class="step-c bg-rose" style="background:var(--rose)">٥</div><div class="step-box"><div class="step-t">الصيانة</div><div class="step-b">تحديث سنوي للبيانات وضمان الامتثال المستمر</div></div></div>
+      </div>
+      <div class="g3 a2">
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:6px">🌐</div><div style="font-size:13px;font-weight:700;color:var(--mint);margin-bottom:5px">مجاني 100%</div><div style="font-size:12px;opacity:.7;line-height:1.6">لا رسوم تسجيل ولا رسوم نشر — التمويل من المؤسسات العلمية الدولية</div></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:6px">📈</div><div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:5px">نسبة القبول 70%+</div><div style="font-size:12px;opacity:.7;line-height:1.6">للمجلات العربية المستوفية للشروط — أعلى بكثير من Scopus</div></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:6px">🔗</div><div style="font-size:13px;font-weight:700;color:var(--ice);margin-bottom:5px">بوابة لـ Scopus</div><div style="font-size:12px;opacity:.7;line-height:1.6">DOAJ + 2 سنوات نشر منتظم = ملف قوي للتقديم على Scopus</div></div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(52,211,153,.07);color:var(--mint)"><span>🔗</span><strong>doaj.org — ابدأ اليوم، التسجيل يأخذ 30 دقيقة فقط</strong></div>
+  </div>
+</div>
+
+<!-- S6 SCOPUS ══════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="sl-wrap">
+    <div class="sl-top" style="background:rgba(255,144,85,.2)"><div class="sl-bar" style="background:#FF6600"></div><div><div class="sl-title" style="color:#FF9055">Scopus — المرحلة الأكثر تأثيراً</div><div class="sl-sub">Elsevier — أكبر قاعدة اقتباسات في العالم — CiteScore & SJR</div></div></div>
+    <div class="sl-content">
+      <div class="g2 a1">
+        <div class="acc-wrap">
+          <div class="acc-i open">
+            <div class="acc-h" onclick="toggleAcc(this)">
+              <div style="display:flex;align-items:center;gap:9px"><div class="acc-ic" style="background:rgba(255,144,85,.15)">📋</div><div><div class="acc-t">معايير CSAB لقبول المجلة</div><div class="acc-s">لجنة محتوى Scopus</div></div></div>
+              <div class="acc-arr">▼</div>
+            </div>
+            <div class="acc-bd">
+              <div class="chips">
+                <div class="chip"><div class="cdot" style="background:#FF6600">✓</div><span>الجودة والأهمية الأكاديمية للمحتوى</span></div>
+                <div class="chip"><div class="cdot" style="background:#FF6600">✓</div><span>انتظام الإصدار 3+ سنوات موثّقة</span></div>
+                <div class="chip"><div class="cdot" style="background:#FF6600">✓</div><span>سياسات أخلاقيات COPE مطبّقة</span></div>
+                <div class="chip"><div class="cdot" style="background:#FF6600">✓</div><span>هيئة تحرير دولية متنوعة</span></div>
+                <div class="chip"><div class="cdot" style="background:#FF6600">✓</div><span>ملخصات ومراجع بالإنجليزية</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="acc-i">
+            <div class="acc-h" onclick="toggleAcc(this)">
+              <div style="display:flex;align-items:center;gap:9px"><div class="acc-ic" style="background:rgba(251,113,133,.12)">🚫</div><div><div class="acc-t">أسباب الرفض الشائعة</div><div class="acc-s">85% ترفض أول مرة</div></div></div>
+              <div class="acc-arr">▼</div>
+            </div>
+            <div class="acc-bd">
+              <div class="chips">
+                <div class="chip"><div class="cdot bg-rose">✗</div><span>هيئة تحرير من نفس البلد/المؤسسة</span></div>
+                <div class="chip"><div class="cdot bg-rose">✗</div><span>نشر أسرع من اللازم (أقل من 3 أشهر)</span></div>
+                <div class="chip"><div class="cdot bg-rose">✗</div><span>اقتباسات ضعيفة في السنوات الأخيرة</span></div>
+                <div class="chip"><div class="cdot bg-rose">✗</div><span>غياب الشفافية في سياسات النشر</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:#FF9055;margin-bottom:11px">📊 مؤشرات Scopus الأربعة</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="card card-p"><div style="font-size:19px;font-weight:900;color:#FF6600;margin-bottom:3px">CiteScore</div><div style="font-size:11.5px;opacity:.7">متوسط اقتباسات آخر 4 سنوات — يُحسب سنوياً</div></div>
+            <div class="card card-p"><div style="font-size:19px;font-weight:900;color:var(--ice);margin-bottom:3px">SJR</div><div style="font-size:11.5px;opacity:.7">SCImago Rank — يقيس وزن الاقتباس لا عدده</div></div>
+            <div class="card card-p"><div style="font-size:19px;font-weight:900;color:var(--mint);margin-bottom:3px">SNIP</div><div style="font-size:11.5px;opacity:.7">مقياس عادل بين التخصصات المختلفة</div></div>
+            <div class="card card-p"><div style="font-size:19px;font-weight:900;color:var(--gold);margin-bottom:3px">Quartile Q1-Q4</div><div style="font-size:11.5px;opacity:.7">ترتيب المجلة في تخصصها — Q1 الأعلى</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(255,144,85,.08);color:#FF9055"><span>⏱️</span><span>متوسط مراجعة Scopus: 12-18 شهراً — الملف القوي يختصر الوقت</span></div>
+  </div>
+</div>
+
+<!-- S7 WOS ══════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-rose"><div class="sl-bar bg-rose"></div><div><div class="sl-title c-rose">Web of Science — قمة الهرم الأكاديمي</div><div class="sl-sub">Clarivate Analytics — Impact Factor — الأعرق والأصعب</div></div></div>
+    <div class="sl-content">
+      <div class="g2 a1">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--rose);margin-bottom:10px">🏛️ المسارات الأربعة</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="card card-p" style="border-right:3px solid var(--rose)"><div style="font-size:13.5px;font-weight:800;color:var(--rose)">ESCI — Emerging Sources</div><div style="font-size:11.5px;opacity:.7;margin-top:3px">البوابة الأولى — بدون IF — للمجلات الواعدة</div></div>
+            <div class="card card-p" style="border-right:3px solid var(--gold)"><div style="font-size:13.5px;font-weight:800;color:var(--gold)">SCIE — Science Citation Index</div><div style="font-size:11.5px;opacity:.7;margin-top:3px">العلوم التطبيقية — مع Impact Factor</div></div>
+            <div class="card card-p" style="border-right:3px solid var(--ice)"><div style="font-size:13.5px;font-weight:800;color:var(--ice)">SSCI — Social Sciences</div><div style="font-size:11.5px;opacity:.7;margin-top:3px">العلوم الاجتماعية والإنسانية — مع IF</div></div>
+            <div class="card card-p" style="border-right:3px solid var(--mint)"><div style="font-size:13.5px;font-weight:800;color:var(--mint)">AHCI — Arts & Humanities</div><div style="font-size:11.5px;opacity:.7;margin-top:3px">الآداب والفنون — بدون IF لكن مرموق</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:10px">📐 معيار Impact Factor (JCR)</div>
+          <div class="card card-p" style="margin-bottom:11px;text-align:center">
+            <div style="font-size:32px;font-weight:900;color:var(--gold);margin-bottom:5px">IF = A ÷ B</div>
+            <div style="font-size:12.5px;opacity:.75;line-height:1.7">A = اقتباسات 2024 لمقالات 2022-2023<br>B = مقالات منشورة 2022-2023</div>
+          </div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-mint">✓</div><span>IF > 1.0 أداء جيد لمجلة ناشئة</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>IF > 3.0 مجلة متقدمة ومؤثرة</span></div>
+            <div class="chip"><div class="cdot bg-rose">✓</div><span>IF > 10 قمة التأثير في التخصص</span></div>
+            <div class="chip"><div class="cdot bg-amber">⚠</div><span>يختلف كثيراً بين التخصصات</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(251,113,133,.08);color:var(--rose)"><span>🎯</span><span>المسار: ESCI أولاً ← ثم SSCI/SCIE بعد تحسين الاقتباسات 2+ سنة</span></div>
+  </div>
+</div>
+
+<!-- S8 EDITORIAL ══════════════════════════ -->
+<div class="slide" id="s8">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-violet"><div class="sl-bar bg-violet"></div><div><div class="sl-title c-violet">بناء هيئة التحرير الدولية</div><div class="sl-sub">أهم عامل في قرار القبول لدى Scopus و WoS</div></div></div>
+    <div class="sl-content">
+      <div class="g2 a1">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--violet);margin-bottom:10px">✦ مواصفات الهيئة المثالية</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>20%+ من خارج البلد الأصلي للمجلة — إلزامي</span></div>
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>جميع الأعضاء لديهم ORCID iD موثّق</span></div>
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>سيرة ذاتية أكاديمية منشورة علنياً</span></div>
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>أبحاث منشورة في مجلات مفهرسة</span></div>
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>ارتباط واضح بتخصص المجلة</span></div>
+            <div class="chip"><div class="cdot bg-violet">✓</div><span>تحديث دوري للهيئة — لا وجوه ثابتة فقط</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:10px">🌍 التوزيع الجغرافي المثالي</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:rgba(255,255,255,.035);border-radius:9px;padding:12px 14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px"><span class="c-ice">🇸🇦 المنطقة العربية</span><strong>40-50%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--ice)"></div></div>
+            </div>
+            <div style="background:rgba(255,255,255,.035);border-radius:9px;padding:12px 14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px"><span class="c-mint">🌍 آسيا وأفريقيا</span><strong>20-25%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--mint)"></div></div>
+            </div>
+            <div style="background:rgba(255,255,255,.035);border-radius:9px;padding:12px 14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px"><span class="c-gold">🌎 أوروبا وأمريكا</span><strong>20-25%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--gold)"></div></div>
+            </div>
+            <div style="background:rgba(255,255,255,.035);border-radius:9px;padding:12px 14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px"><span class="c-violet">🌐 تنوع آخر</span><strong>10-15%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--violet)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(167,139,250,.07);color:var(--violet)"><span>💡</span><span>هيئة دولية متنوعة = رسالة قوية لـ Scopus أن مجلتك تتجاوز الحدود المحلية</span></div>
+  </div>
+</div>
+
+<!-- S9 PEER REVIEW ══════════════════════════ -->
+<div class="slide" id="s9">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-blue"><div class="sl-bar bg-ice"></div><div><div class="sl-title">نظام التحكيم العلمي الاحترافي</div><div class="sl-sub">Double-Blind Peer Review — المعيار الذهبي الدولي</div></div></div>
+    <div class="sl-content">
+      <div class="g3 a1">
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">🔒</div><div style="font-size:13px;font-weight:800;color:var(--ice);margin-bottom:6px">التعمية المزدوجة</div><p style="font-size:12px;opacity:.7;line-height:1.65">لا يعرف المحكّم اسم المؤلف ولا يعرف المؤلف اسم المحكّم. تُزال كل البيانات المعرِّفة قبل الإرسال.</p></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">⏱️</div><div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px">جدول زمني واضح</div><p style="font-size:12px;opacity:.7;line-height:1.65">استلام → تحكيم (4-8 أسابيع) → قرار أولي → مراجعة → قرار نهائي → نشر. كل مرحلة موثّقة.</p></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">📝</div><div style="font-size:13px;font-weight:800;color:var(--mint);margin-bottom:6px">تقرير تفصيلي</div><p style="font-size:12px;opacity:.7;line-height:1.65">كل محكّم يُقدّم تقريراً منظّماً: ملخص، نقاط قوة وضعف، توصية قبول/رفض/تعديل.</p></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">🤝</div><div style="font-size:13px;font-weight:800;color:var(--violet);margin-bottom:6px">قاعدة محكّمين</div><p style="font-size:12px;opacity:.7;line-height:1.65">50+ متخصصاً من 10+ دول. التنويع الجغرافي والتخصصي ضرورة حتمية.</p></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">⚖️</div><div style="font-size:13px;font-weight:800;color:var(--rose);margin-bottom:6px">أخلاقيات COPE</div><p style="font-size:12px;opacity:.7;line-height:1.65">الانضمام لـ COPE وتطبيق إرشاداتها في تعارض المصالح والنزاهة الأكاديمية.</p></div>
+        <div class="card card-p"><div style="font-size:22px;margin-bottom:7px">🔍</div><div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px">كشف الانتحال</div><p style="font-size:12px;opacity:.7;line-height:1.65">Turnitin أو iThenticate قبل التحكيم. نسبة تشابه مقبولة أقل من 20% عدا المراجع.</p></div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(96,165,250,.07);color:var(--ice)"><span>🏛️</span><span>انضم لـ <strong>COPE (publicationethics.org)</strong> — يُثبت لـ Scopus وWoS التزامك</span></div>
+  </div>
+</div>
+
+<!-- S10 WEBSITE ══════════════════════════ -->
+<div class="slide" id="s10">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-gold"><div class="sl-bar bg-gold"></div><div><div class="sl-title">الموقع الإلكتروني والـ DOI</div><div class="sl-sub">متطلبات تقنية لا تُقبل المجلة بدونها</div></div></div>
+    <div class="sl-content">
+      <div class="g2 a1">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:10px">🌐 متطلبات الموقع</div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>نطاق مستقل (yourjournal.com/.org)</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>شهادة SSL (https) فعّالة وسارية</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>OJS أو ScholarOne أو Editorial Manager</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>تصميم متجاوب Desktop + Mobile</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>أرشيف كامل لجميع الأعداد</span></div>
+            <div class="chip"><div class="cdot bg-gold">✓</div><span>محرك بحث داخلي في المقالات</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--ice);margin-bottom:10px">🔗 DOI — المعرف الدائم للمقال</div>
+          <div class="card card-p" style="margin-bottom:11px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:var(--ice)">مثال DOI:</div>
+            <div style="direction:ltr;font-size:13px;color:var(--gold);background:rgba(0,0,0,.3);padding:7px 11px;border-radius:7px;font-family:monospace">10.12345/journal.2024.001</div>
+            <div style="font-size:11px;opacity:.55;margin-top:7px;line-height:1.6">رابط دائم لا يتغير أبداً — CrossRef يوفره بـ 25$ سنوياً</div>
+          </div>
+          <div class="chips">
+            <div class="chip"><div class="cdot bg-ice">✓</div><span>اشترك في CrossRef (crossref.org)</span></div>
+            <div class="chip"><div class="cdot bg-ice">✓</div><span>خصص DOI لكل مقال فور القبول</span></div>
+            <div class="chip"><div class="cdot bg-ice">✓</div><span>أضف DOI في كل نسخة PDF للمقال</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(251,191,36,.08);color:var(--gold)"><span>🔧</span><span>OJS (pkp.sfu.ca) مجاني ومُعتمد من DOAJ و Scopus — الخيار الأفضل للمجلات العربية</span></div>
+  </div>
+</div>
+
+<!-- S11 ROADMAP ══════════════════════════ -->
+<div class="slide" id="s11">
+  <div class="sl-wrap">
+    <div class="sl-top" style="background:linear-gradient(135deg,rgba(29,78,216,.5),rgba(59,130,246,.25))"><div class="sl-bar bg-gold"></div><div><div class="sl-title">خارطة طريق الفهرسة — 5 سنوات</div><div class="sl-sub">من مجلة محلية إلى مفهرسة دولياً بخطوات واضحة</div></div></div>
+    <div class="sl-content a1">
+      <div class="tl">
+        <div class="tl-row"><div class="tl-dot" style="background:var(--mint)"></div><div class="tl-yr">السنة الأولى — التأسيس</div><div class="tl-ttl">بناء البنية التحتية</div><div class="tl-body">ISSN + DOI + موقع احترافي + OJS + سياسات نشر + هيئة تحرير دولية + عدان على الأقل + COPE</div></div>
+        <div class="tl-row"><div class="tl-dot" style="background:var(--ice)"></div><div class="tl-yr">السنة الثانية — DOAJ</div><div class="tl-ttl">الفهرسة الأولى</div><div class="tl-body">التقديم لـ DOAJ + معايير OA + الختم الذهبي + الظهور في Google Scholar + EBSCO</div></div>
+        <div class="tl-row"><div class="tl-dot" style="background:var(--gold)"></div><div class="tl-yr">السنة الثالثة — ESCI</div><div class="tl-ttl">بوابة Web of Science</div><div class="tl-body">التقديم لـ ESCI + تحسين جودة المحتوى + استقطاب مؤلفين دوليين + رفع معدلات الاقتباس</div></div>
+        <div class="tl-row"><div class="tl-dot" style="background:#FF6600"></div><div class="tl-yr">السنة الرابعة — Scopus</div><div class="tl-ttl">القفزة النوعية</div><div class="tl-body">التقديم لـ Scopus بعد 3 سنوات انتظام + CiteScore ≥ 1.0 + هيئة تحرير معززة</div></div>
+        <div class="tl-row" style="padding-bottom:0"><div class="tl-dot" style="background:var(--rose)"></div><div class="tl-yr">السنة الخامسة — WoS SSCI/SCIE</div><div class="tl-ttl">القمة الأكاديمية</div><div class="tl-body">Impact Factor + Quartile ranking + اعتراف عالمي كامل + جذب أبحاث من كبريات الجامعات</div></div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(29,78,216,.12);color:var(--ice)"><span>🗓️</span><span>هذا الجدول تقديري — المجلات الممتازة قد تصل Scopus في 2-3 سنوات</span></div>
+  </div>
+</div>
+
+<!-- S12 ETHICS ══════════════════════════ -->
+<div class="slide" id="s12">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-mint"><div class="sl-bar bg-gold"></div><div><div class="sl-title">أخلاقيات النشر وضمان الجودة</div><div class="sl-sub">الأساس الذي لا تُبنى فهرسة بدونه — COPE + Turnitin + AI</div></div></div>
+    <div class="sl-content">
+      <div class="g2 a1">
+        <div class="acc-wrap">
+          <div class="acc-i open">
+            <div class="acc-h" onclick="toggleAcc(this)"><div style="display:flex;align-items:center;gap:9px"><div class="acc-ic" style="background:rgba(52,211,153,.15)">🛡️</div><div><div class="acc-t">سياسات COPE الإلزامية</div></div></div><div class="acc-arr">▼</div></div>
+            <div class="acc-bd"><div class="chips">
+              <div class="chip"><div class="cdot bg-mint">✓</div><span>الإفصاح عن تعارض المصالح (COI)</span></div>
+              <div class="chip"><div class="cdot bg-mint">✓</div><span>سياسة تصحيح وسحب (Retraction) واضحة</span></div>
+              <div class="chip"><div class="cdot bg-mint">✓</div><span>حماية بيانات المشاركين في الأبحاث</span></div>
+              <div class="chip"><div class="cdot bg-mint">✓</div><span>الإفصاح الإلزامي عن استخدام الذكاء الاصطناعي</span></div>
+            </div></div>
+          </div>
+          <div class="acc-i">
+            <div class="acc-h" onclick="toggleAcc(this)"><div style="display:flex;align-items:center;gap:9px"><div class="acc-ic" style="background:rgba(251,113,133,.12)">⚠️</div><div><div class="acc-t">المجلات الوهمية Predatory</div></div></div><div class="acc-arr">▼</div></div>
+            <div class="acc-bd"><div class="chips">
+              <div class="chip"><div class="cdot bg-rose">✗</div><span>تدّعي الفهرسة بلا دليل — تحقق في scopus.com/sources</span></div>
+              <div class="chip"><div class="cdot bg-rose">✗</div><span>تقبل أي بحث مقابل رسوم في أيام</span></div>
+              <div class="chip"><div class="cdot bg-rose">✗</div><span>راجع Beall's List للمجلات المشبوهة</span></div>
+            </div></div>
+          </div>
+          <div class="acc-i">
+            <div class="acc-h" onclick="toggleAcc(this)"><div style="display:flex;align-items:center;gap:9px"><div class="acc-ic" style="background:rgba(96,165,250,.12)">🤖</div><div><div class="acc-t">الذكاء الاصطناعي والنشر</div></div></div><div class="acc-arr">▼</div></div>
+            <div class="acc-bd"><div class="chips">
+              <div class="chip"><div class="cdot bg-ice">✓</div><span>الإفصاح الإلزامي عن استخدام AI في الكتابة</span></div>
+              <div class="chip"><div class="cdot bg-ice">✓</div><span>ChatGPT لا يُعدّ مؤلفاً رسمياً</span></div>
+              <div class="chip"><div class="cdot bg-ice">✓</div><span>استخدام GPTZero وZeroGPT للكشف</span></div>
+            </div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:11px">📊 مؤشرات جودة المجلة</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="stat"><div class="stat-n c-ice">≤20%</div><div class="stat-l">معدل القبول المثالي لمجلة متميزة</div></div>
+            <div class="stat"><div class="stat-n c-gold">4-8 أسابيع</div><div class="stat-l">متوسط وقت التحكيم المقبول</div></div>
+            <div class="stat"><div class="stat-n c-mint">2-4 عدد/سنة</div><div class="stat-l">معدل الإصدار المنتظم</div></div>
+            <div class="stat"><div class="stat-n c-rose">&lt;20%</div><div class="stat-l">أقصى تشابه مقبول (Turnitin)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(52,211,153,.07);color:var(--mint)"><span>🏛️</span><span><strong>publicationethics.org</strong> — انضم الآن، شرط أساسي لكثير من قواعد الفهرسة</span></div>
+  </div>
+</div>
+
+<!-- S13 COMPARE ══════════════════════════ -->
+<div class="slide" id="s13">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-blue"><div class="sl-bar bg-gold"></div><div><div class="sl-title">مقارنة شاملة — قواعد الفهرسة</div></div></div>
+    <div class="sl-content a1">
+      <table class="tbl" style="font-size:11.5px">
+        <thead><tr><th>المعيار</th><th style="color:#6EE7B7">DOAJ</th><th style="color:var(--ice)">EBSCO</th><th style="color:var(--gold)">ESCI</th><th style="color:#FF9055">Scopus</th><th style="color:var(--rose)">SCIE</th></tr></thead>
+        <tbody>
+          <tr><td>الصعوبة</td><td>🟢 سهل</td><td>🔵 متوسط</td><td>🟡 متقدم</td><td>🟠 صعب</td><td>🔴 صعب جداً</td></tr>
+          <tr><td>Impact Factor</td><td>❌</td><td>❌</td><td>❌</td><td>CiteScore ✅</td><td>IF ✅</td></tr>
+          <tr><td>الرسوم</td><td>مجاني</td><td>مجاني</td><td>مجاني</td><td>مجاني</td><td>مجاني</td></tr>
+          <tr><td>وقت المراجعة</td><td>3-6 أشهر</td><td>6-12 شهراً</td><td>12-24 شهراً</td><td>12-18 شهراً</td><td>2-5 سنوات</td></tr>
+          <tr><td>OA إلزامي؟</td><td>✅ نعم</td><td>اختياري</td><td>اختياري</td><td>اختياري</td><td>اختياري</td></tr>
+          <tr><td>DOI مطلوب؟</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>الأولوية</td><td style="color:var(--mint);font-weight:700">① الأول</td><td style="color:var(--ice);font-weight:700">② الثاني</td><td style="color:var(--gold);font-weight:700">③ الثالث</td><td style="color:#FF6600;font-weight:700">④ الرابع</td><td style="color:var(--rose);font-weight:700">⑤ الهدف</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sl-foot" style="background:rgba(29,78,216,.12);color:var(--ice)"><span>🔑</span><strong>الفهرسة متراكمة — كل خطوة تُقوّي التالية. لا تقفز للنهاية بدون البداية</strong></div>
+  </div>
+</div>
+
+<!-- S14 MISTAKES ══════════════════════════ -->
+<div class="slide" id="s14">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-rose"><div class="sl-bar bg-rose"></div><div><div class="sl-title">أخطاء شائعة وكيف نتجنبها</div><div class="sl-sub">من واقع تجارب مجلة تدبر والمجلات العربية</div></div></div>
+    <div class="sl-content a1">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--rose)"><div style="padding:9px 13px;background:rgba(251,113,133,.1);font-size:11.5px;font-weight:700;color:var(--rose)">🔴 الخطأ</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">الادعاء بالتحكيم المزدوج دون تطبيقه</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--mint)"><div style="padding:9px 13px;background:rgba(52,211,153,.1);font-size:11.5px;font-weight:700;color:var(--mint)">✅ الحل</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">وثّق كل خطوة في OJS وأرسل تقرير المحكّمين للمؤلف</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--rose)"><div style="padding:9px 13px;background:rgba(251,113,133,.1);font-size:11.5px;font-weight:700;color:var(--rose)">🔴 الخطأ</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">هيئة تحرير كلها من نفس الجامعة أو البلد</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--mint)"><div style="padding:9px 13px;background:rgba(52,211,153,.1);font-size:11.5px;font-weight:700;color:var(--mint)">✅ الحل</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">استقطب 5+ أعضاء دوليين من تخصصات مختلفة</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--rose)"><div style="padding:9px 13px;background:rgba(251,113,133,.1);font-size:11.5px;font-weight:700;color:var(--rose)">🔴 الخطأ</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">عدم توحيد أسلوب التوثيق والمراجع</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--mint)"><div style="padding:9px 13px;background:rgba(52,211,153,.1);font-size:11.5px;font-weight:700;color:var(--mint)">✅ الحل</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">حدد APA أو MLA موحداً واجبر الالتزام به</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--rose)"><div style="padding:9px 13px;background:rgba(251,113,133,.1);font-size:11.5px;font-weight:700;color:var(--rose)">🔴 الخطأ</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">الإصدار غير المنتظم أو يتأخر بدون إشعار</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--mint)"><div style="padding:9px 13px;background:rgba(52,211,153,.1);font-size:11.5px;font-weight:700;color:var(--mint)">✅ الحل</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">خطط لكل عدد 3 أشهر مسبقاً — بنك مقالات جاهزة</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--rose)"><div style="padding:9px 13px;background:rgba(251,113,133,.1);font-size:11.5px;font-weight:700;color:var(--rose)">🔴 الخطأ</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">غياب الملخص والكلمات المفتاحية بالإنجليزية</div></div>
+        <div class="card" style="padding:0;overflow:hidden;border-right:3px solid var(--mint)"><div style="padding:9px 13px;background:rgba(52,211,153,.1);font-size:11.5px;font-weight:700;color:var(--mint)">✅ الحل</div><div style="padding:9px 13px;font-size:12px;line-height:1.6">Abstract + Keywords بالإنجليزية شرط إلزامي للنشر</div></div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(251,113,133,.07);color:var(--rose)"><span>💬</span><span>كل خطأ صغير قد يكون سبباً كافياً للرفض في Scopus — الاتساق هو مفتاح القبول</span></div>
+  </div>
+</div>
+
+<!-- S15 CITATIONS ══════════════════════════ -->
+<div class="slide" id="s15">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-gold"><div class="sl-bar bg-gold"></div><div><div class="sl-title">استراتيجيات رفع الاقتباسات</div><div class="sl-sub">بطريقة أخلاقية وفعّالة — لأن الاقتباسات هي العملة الحقيقية</div></div></div>
+    <div class="sl-content">
+      <div class="g3 a1">
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">🔗</div><div style="font-size:13px;font-weight:800;color:var(--ice);margin-bottom:6px">ربط المقالات بالقواعد</div><p style="font-size:12px;opacity:.7;line-height:1.65">ارفع كل مقال على ResearchGate + Academia.edu + ORCID + Google Scholar. كل منصة تزيد الظهور.</p></div>
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">📢</div><div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px">التسويق الأكاديمي</div><p style="font-size:12px;opacity:.7;line-height:1.65">حساب مجلة على LinkedIn وX + نشرة إخبارية بكل عدد للباحثين في التخصص.</p></div>
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">🌍</div><div style="font-size:13px;font-weight:800;color:var(--mint);margin-bottom:6px">التعاون الدولي</div><p style="font-size:12px;opacity:.7;line-height:1.65">ادعُ باحثين دوليين للنشر — البحث الدولي يُقتبس أكثر بكثير من المحلي.</p></div>
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">📑</div><div style="font-size:13px;font-weight:800;color:var(--violet);margin-bottom:6px">الأعداد الموضوعية</div><p style="font-size:12px;opacity:.7;line-height:1.65">أعداد خاصة بموضوع ساخن تجلب اهتماماً واسعاً واقتباسات متبادلة.</p></div>
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">🔄</div><div style="font-size:13px;font-weight:800;color:var(--rose);margin-bottom:6px">تجنّب الاقتباس الذاتي</div><p style="font-size:12px;opacity:.7;line-height:1.65">لا تُشجّع اقتباساً مصطنعاً — يُعدّ تلاعباً ويؤدي لشطب المجلة من Scopus.</p></div>
+        <div class="card card-p"><div style="font-size:20px;margin-bottom:7px">📊</div><div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px">مراقبة المؤشرات</div><p style="font-size:12px;opacity:.7;line-height:1.65">راقب CiteScore شهرياً في Scopus Preview — وجّه المحتوى بناءً على ما يُقتبس أكثر.</p></div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(251,191,36,.08);color:var(--gold)"><span>⚡</span><span>مقال واحد يُقتبس 50+ مرة يرفع CiteScore المجلة كاملاً — الجودة هي الاستثمار الأول</span></div>
+  </div>
+</div>
+
+<!-- S16 ACTION PLAN ══════════════════════════ -->
+<div class="slide" id="s16">
+  <div class="sl-wrap">
+    <div class="sl-top" style="background:linear-gradient(135deg,rgba(29,78,216,.5),rgba(96,165,250,.25))"><div class="sl-bar bg-gold"></div><div><div class="sl-title">خطة العمل — الأشهر الاثني عشر الأولى</div><div class="sl-sub">من أين تبدأ غداً بالضبط؟</div></div></div>
+    <div class="sl-content">
+      <div class="g4 a1">
+        <div style="background:rgba(29,78,216,.15);border:1px solid rgba(29,78,216,.3);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 13px;background:var(--blue);font-size:12.5px;font-weight:700">الشهر 1-2</div>
+          <div style="padding:12px 13px"><div class="chip" style="margin-bottom:6px"><div class="cdot bg-ice" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">تسجيل ISSN إلكتروني</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-ice" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">اشتراك CrossRef للـ DOI</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-ice" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">تثبيت OJS على الموقع</span></div><div class="chip"><div class="cdot bg-ice" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">الانضمام لـ COPE</span></div></div>
+        </div>
+        <div style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.22);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 13px;background:var(--mint);font-size:12.5px;font-weight:700;color:var(--bg)">الشهر 3-4</div>
+          <div style="padding:12px 13px"><div class="chip" style="margin-bottom:6px"><div class="cdot bg-mint" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">تطبيق Double Blind</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-mint" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">استقطاب 5 محكمين دوليين</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-mint" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">سياسات OA كاملة</span></div><div class="chip"><div class="cdot bg-mint" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">CC License للمقالات</span></div></div>
+        </div>
+        <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.22);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 13px;background:var(--gold);font-size:12.5px;font-weight:700;color:var(--bg)">الشهر 5-8</div>
+          <div style="padding:12px 13px"><div class="chip" style="margin-bottom:6px"><div class="cdot bg-gold" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">التقديم لـ DOAJ</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-gold" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">رفع المقالات على Scholar</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-gold" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">حسابات التواصل للمجلة</span></div><div class="chip"><div class="cdot bg-gold" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">استقطاب أبحاث دولية</span></div></div>
+        </div>
+        <div style="background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.18);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 13px;background:var(--rose);font-size:12.5px;font-weight:700">الشهر 9-12</div>
+          <div style="padding:12px 13px"><div class="chip" style="margin-bottom:6px"><div class="cdot bg-rose" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">تقييم نتائج DOAJ</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-rose" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">التقديم لـ EBSCO</span></div><div class="chip" style="margin-bottom:6px"><div class="cdot bg-rose" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">مراجعة هيئة التحرير</span></div><div class="chip"><div class="cdot bg-rose" style="width:15px;height:15px;font-size:8px">✓</div><span style="font-size:11.5px">تقرير سنوي شامل</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(29,78,216,.1);color:var(--ice)"><span>✅</span><span>بعد 12 شهراً: مجلتك مؤهلة لـ DOAJ وعلى طريق Scopus بخطوات واثقة</span></div>
+  </div>
+</div>
+
+<!-- S17 RESOURCES ══════════════════════════ -->
+<div class="slide" id="s17">
+  <div class="sl-wrap">
+    <div class="sl-top hdr-blue"><div class="sl-bar bg-ice"></div><div><div class="sl-title">مصادر وروابط مباشرة</div><div class="sl-sub">كل ما تحتاجه في مكان واحد — روابط قابلة للضغط</div></div></div>
+    <div class="sl-content">
+      <div class="g4 a1">
+        <div style="background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.15);border-radius:var(--r);padding:14px">
+          <div style="font-size:13px;font-weight:800;color:var(--mint);margin-bottom:10px">📂 قواعد الفهرسة</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <a href="https://doaj.org" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line);transition:background .2s" onmouseover="this.style.background='rgba(96,165,250,.12)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">🔗 doaj.org</a>
+            <a href="https://www.scopus.com/sources" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 Scopus Sources</a>
+            <a href="https://mjl.clarivate.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 WoS Master List</a>
+            <a href="https://www.ebsco.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 EBSCO</a>
+          </div>
+        </div>
+        <div style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.15);border-radius:var(--r);padding:14px">
+          <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:10px">🛠️ أدوات تقنية</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <a href="https://pkp.sfu.ca/software/ojs" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 OJS (مجاني)</a>
+            <a href="https://www.crossref.org" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 CrossRef (DOI)</a>
+            <a href="https://www.turnitin.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 Turnitin</a>
+            <a href="https://ithenticate.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 iThenticate</a>
+          </div>
+        </div>
+        <div style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.15);border-radius:var(--r);padding:14px">
+          <div style="font-size:13px;font-weight:800;color:var(--ice);margin-bottom:10px">⚖️ أخلاقيات ومعايير</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <a href="https://publicationethics.org" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 COPE</a>
+            <a href="https://creativecommons.org" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 Creative Commons</a>
+            <a href="https://www.issn.org" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 ISSN Portal</a>
+            <a href="https://beallslist.net" target="_blank" style="color:var(--rose);text-decoration:none;padding:5px 9px;background:rgba(251,113,133,.06);border-radius:7px;border:1px solid rgba(251,113,133,.18)">🚨 Beall's List</a>
+          </div>
+        </div>
+        <div style="background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.15);border-radius:var(--r);padding:14px">
+          <div style="font-size:13px;font-weight:800;color:var(--violet);margin-bottom:10px">📊 مراقبة المؤشرات</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <a href="https://www.scimagojr.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 SCImago (SJR)</a>
+            <a href="https://jcr.clarivate.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 JCR (Impact Factor)</a>
+            <a href="https://scholar.google.com" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 Google Scholar</a>
+            <a href="https://app.dimensions.ai" target="_blank" style="color:var(--ice);text-decoration:none;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--line)">🔗 Dimensions.ai</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-foot" style="background:rgba(29,78,216,.1);color:var(--ice)"><span>📌</span><span>جميع الروابط قابلة للضغط مباشرة — احفظها في المفضلة للرجوع إليها</span></div>
+  </div>
+</div>
+
+<!-- S18 CONCLUSION ══════════════════════════ -->
+<div class="slide" id="s18" style="background:radial-gradient(ellipse 70% 50% at 30% 50%,rgba(29,78,216,.2),transparent 60%),linear-gradient(160deg,#070E1A,#0C1729)">
+  <div class="sl-wrap">
+    <div style="flex:1;display:grid;grid-template-columns:1fr 300px">
+      <div style="padding:42px 56px;display:flex;flex-direction:column;justify-content:center">
+        <div class="a1" style="font-size:clamp(36px,6vw,68px);font-weight:900;color:var(--ice);line-height:1">ابدأ اليوم!</div>
+        <div class="a2" style="font-size:18px;color:rgba(255,255,255,.6);margin:8px 0 28px">رحلة الفهرسة تبدأ بخطوة واحدة</div>
+        <div style="width:50px;height:2px;background:linear-gradient(90deg,var(--ice),transparent);margin-bottom:26px" class="a3"></div>
+        <div class="a3" style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)"><div style="width:28px;height:28px;border-radius:7px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ice);flex-shrink:0">١</div><span style="font-size:13.5px">سجّل ISSN واشترك في CrossRef للـ DOI</span></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)"><div style="width:28px;height:28px;border-radius:7px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ice);flex-shrink:0">٢</div><span style="font-size:13.5px">ثبّت OJS وطبّق التحكيم المزدوج فعلياً</span></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)"><div style="width:28px;height:28px;border-radius:7px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ice);flex-shrink:0">٣</div><span style="font-size:13.5px">انضم لـ COPE واستقطب هيئة تحرير دولية</span></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)"><div style="width:28px;height:28px;border-radius:7px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ice);flex-shrink:0">٤</div><span style="font-size:13.5px">قدّم لـ DOAJ في السنة الثانية</span></div>
+          <div style="display:flex;align-items:center;gap:11px;padding:10px 0"><div style="width:28px;height:28px;border-radius:7px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ice);flex-shrink:0">٥</div><span style="font-size:13.5px">Scopus هو هدفك — والطريق يبدأ الآن</span></div>
+        </div>
+      </div>
+      <div class="a4" style="background:rgba(255,255,255,.02);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;gap:11px">
+        <div style="font-size:10.5px;color:rgba(255,255,255,.3);margin-bottom:4px">هدفك القادم</div>
+        <div style="width:100%;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.18);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:8px;background:rgba(52,211,153,.15);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--mint);flex-shrink:0">Do</div><div><div style="font-size:12.5px;font-weight:700;color:var(--mint)">DOAJ</div><div style="font-size:10.5px;opacity:.55">الخطوة الأولى</div></div></div>
+        <div style="width:100%;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.14);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:8px;background:rgba(96,165,250,.12);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10.5px;color:var(--ice);flex-shrink:0">WoS</div><div><div style="font-size:12.5px;font-weight:700;color:var(--ice)">ESCI (WoS)</div><div style="font-size:10.5px;opacity:.55">بوابة Web of Science</div></div></div>
+        <div style="width:100%;background:rgba(255,144,85,.06);border:1px solid rgba(255,144,85,.14);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,144,85,.12);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#FF9055;flex-shrink:0">Sc</div><div><div style="font-size:12.5px;font-weight:700;color:#FF9055">Scopus</div><div style="font-size:10.5px;opacity:.55">القفزة النوعية</div></div></div>
+        <div style="width:100%;background:rgba(251,113,133,.06);border:1px solid rgba(251,113,133,.14);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:8px;background:rgba(251,113,133,.12);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--rose);flex-shrink:0">IF</div><div><div style="font-size:12.5px;font-weight:700;color:var(--rose)">Impact Factor</div><div style="font-size:10.5px;opacity:.55">قمة الهرم الأكاديمي</div></div></div>
+        <!-- TRAINER CARD embedded in last slide -->
+        <div style="width:100%;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.18);border-radius:11px;padding:12px 14px;margin-top:6px">
+          <div style="font-size:10px;opacity:.4;margin-bottom:5px">إعداد وتقديم</div>
+          <div style="font-size:13.5px;font-weight:900;color:var(--ice)">مصطفى محمود</div>
+          <div style="font-size:10.5px;opacity:.65;margin-top:2px;line-height:1.5">أخصائي إداري بمكتب خبرات طيبة<br>للبحوث والدراسات بالمدينة المنورة</div>
+          <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:var(--gold);border-radius:14px;padding:2px 9px;font-size:10px;font-weight:700;margin-top:5px">🏅 مدرب دولي معتمد</div>
+          <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
+            <div style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);color:var(--ice)">📖 مجلة تدبر</div>
+            <div style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(29,78,216,.12);border:1px solid rgba(29,78,216,.25);color:#93C5FD">🏛️ خبرات طيبة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height:2.5px;background:linear-gradient(90deg,var(--blue),var(--ice),var(--mint),var(--gold),var(--rose));flex-shrink:0"></div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div id="nav">
+  <button class="nbtn" id="pbtn" onclick="go(-1)" disabled>→</button>
+  <div class="ndots" id="dots"></div>
+  <div id="ncnt">1 / 18</div>
+  <button class="nbtn" id="nbtn2" onclick="go(1)">←</button>
+</div>
+
+<!-- FAB -->
+<div id="fab">
+  <button class="fab" onclick="openP('pre')"><span class="fab-i">📋</span><span class="fab-l">قبلي</span></button>
+  <button class="fab" onclick="openP('post')"><span class="fab-i">✅</span><span class="fab-l">بعدي</span></button>
+  <button class="fab" onclick="openP('impact')"><span class="fab-i">📊</span><span class="fab-l">الأثر</span></button>
+  <button class="fab" onclick="openP('interact')"><span class="fab-i">💬</span><span class="fab-l">تفاعل</span></button>
+  <button class="fab" onclick="openP('trainer')"><span class="fab-i">🎓</span><span class="fab-l">المدرب</span></button>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeP()"></div>
+
+<!-- PANEL: PRE-TEST -->
+<div class="panel" id="pp">
+  <div class="ph" style="background:linear-gradient(135deg,var(--bg3),#1A3060)"><div><div class="ph-t">📋 الاختبار القبلي</div><div class="ph-s">قيّم معرفتك بالفهرسة قبل الدورة</div></div><button class="px" onclick="closeP()">✕</button></div>
+  <div class="pb" id="pre-body">
+    <div id="pre-in" style="text-align:center;padding:10px 0">
+      <div style="font-size:48px;margin-bottom:10px">📋</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:8px">الاختبار القبلي</div>
+      <div style="font-size:13px;opacity:.65;line-height:1.7;margin-bottom:16px">10 أسئلة متخصصة بالفهرسة الدولية للمجلات</div>
+      <div style="display:flex;justify-content:center;gap:12px;margin-bottom:16px">
+        <div style="padding:5px 13px;background:rgba(255,255,255,.05);border-radius:16px;font-size:11.5px">⏱️ 5 دقائق</div>
+        <div style="padding:5px 13px;background:rgba(255,255,255,.05);border-radius:16px;font-size:11.5px">❓ 10 أسئلة</div>
+      </div>
+      <input class="inp" id="pre-name" placeholder="اسمك (اختياري)">
+      <button class="btn btn-p" onclick="startQ('pre')">ابدأ الاختبار ←</button>
+    </div>
+    <div id="pre-qs" style="display:none"></div>
+    <div id="pre-res" style="display:none"></div>
+  </div>
+</div>
+
+<!-- PANEL: POST-TEST -->
+<div class="panel" id="po">
+  <div class="ph" style="background:linear-gradient(135deg,var(--blue),var(--azure))"><div><div class="ph-t">✅ الاختبار البعدي</div><div class="ph-s">قس ما اكتسبته — قارن تقدمك!</div></div><button class="px" onclick="closeP()">✕</button></div>
+  <div class="pb" id="post-body">
+    <div id="post-in" style="text-align:center;padding:10px 0">
+      <div style="font-size:48px;margin-bottom:10px">🏆</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:8px">الاختبار البعدي</div>
+      <div style="font-size:13px;opacity:.65;margin-bottom:14px">نفس الأسئلة — قارن تقدمك!</div>
+      <div id="pre-rem" style="display:none;margin-bottom:13px;padding:9px 13px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.22);border-radius:9px;font-size:13px;color:var(--ice)"></div>
+      <input class="inp" id="post-name" placeholder="اسمك (اختياري)">
+      <button class="btn btn-p" onclick="startQ('post')">ابدأ الاختبار ←</button>
+    </div>
+    <div id="post-qs" style="display:none"></div>
+    <div id="post-res" style="display:none"></div>
+  </div>
+</div>
+
+<!-- PANEL: IMPACT -->
+<div class="panel" id="pi">
+  <div class="ph" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)"><div><div class="ph-t">📊 مقياس أثر الدورة</div><div class="ph-s">قيّم ما استفدته من كل محور</div></div><button class="px" onclick="closeP()">✕</button></div>
+  <div class="pb">
+    <div id="imp-form">
+      <div style="font-size:13px;font-weight:800;margin-bottom:5px">🎯 قيّم كل محور (1-5)</div>
+      <div style="font-size:11px;opacity:.55;margin-bottom:13px">1 = ضعيف · 3 = متوسط · 5 = ممتاز</div>
+      <div id="imp-items"></div>
+      <div style="font-size:13px;font-weight:800;margin:13px 0 9px">💬 تقييم نوعي</div>
+      <div style="font-size:11.5px;opacity:.6;margin-bottom:5px">أهم شيء تعلمته:</div>
+      <textarea class="ta" id="imp-ben" placeholder="اكتب هنا..." style="margin-bottom:9px"></textarea>
+      <div style="font-size:11.5px;opacity:.6;margin-bottom:5px">مقترحاتك للتحسين:</div>
+      <textarea class="ta" id="imp-imp" placeholder="اكتب هنا..." style="margin-bottom:9px"></textarea>
+      <div style="font-size:11.5px;opacity:.6;margin-bottom:7px">هل ستوصي بها لزملائك؟</div>
+      <div style="display:flex;gap:7px;margin-bottom:9px" id="rec-btns">
+        <button class="btn-s" onclick="setRec(this,'بالتأكيد')" style="flex:1">👍 بالتأكيد</button>
+        <button class="btn-s" onclick="setRec(this,'ربما')" style="flex:1">🤔 ربما</button>
+        <button class="btn-s" onclick="setRec(this,'لا')" style="flex:1">😐 لا</button>
+      </div>
+      <button class="btn btn-p" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)" onclick="submitImp()">إرسال التقييم 📊</button>
+    </div>
+    <div id="imp-res" style="display:none"></div>
+  </div>
+</div>
+
+<!-- PANEL: INTERACT -->
+<div class="panel" id="pint">
+  <div class="ph" style="background:linear-gradient(135deg,var(--blue),var(--azure))"><div><div class="ph-t">💬 غرفة التفاعل</div><div class="ph-s">أسئلة · تصويت · تعبيرات · ملاحظات</div></div><button class="px" onclick="closeP()">✕</button></div>
+  <div style="display:flex;flex-direction:column;height:calc(100vh - 68px)">
+    <div class="tabs">
+      <button class="tab on" onclick="swTab('tq',this)">❓ سؤالي</button>
+      <button class="tab" onclick="swTab('tv',this)">📊 تصويت</button>
+      <button class="tab" onclick="swTab('te',this)">🎭 تعبير</button>
+      <button class="tab" onclick="swTab('tn',this)">📝 ملاحظات</button>
+    </div>
+    <div class="tpane on" id="tq" style="padding:13px;flex-direction:column;gap:9px">
+      <input class="inp" id="q-name" placeholder="اسمك (اختياري)">
+      <textarea class="ta" id="q-txt" placeholder="اكتب سؤالك أو تعليقك..." style="margin-bottom:7px"></textarea>
+      <div style="display:flex;gap:7px;margin-bottom:9px">
+        <select id="q-type" class="inp" style="flex:1;margin:0">
+          <option>❓ سؤال</option><option>💡 استفسار</option><option>💬 تعليق</option><option>✍️ مقترح</option>
+        </select>
+        <button class="btn-s" onclick="sendQ()" style="background:var(--blue);color:#fff;border-color:var(--blue);padding:0 15px">إرسال</button>
+      </div>
+      <div id="q-feed" style="flex:1;overflow-y:auto"><div class="empty">لا أسئلة بعد — كن الأول!</div></div>
+    </div>
+    <div class="tpane" id="tv" style="padding:13px;overflow-y:auto">
+      <div id="poll-view"><div class="empty" style="padding:40px 20px">انتظر حتى يُطلق المدرب تصويتاً</div></div>
+    </div>
+    <div class="tpane" id="te" style="padding:14px;overflow-y:auto">
+      <div style="font-size:12.5px;opacity:.6;margin-bottom:14px;text-align:center">أرسل تفاعلك للمدرب الآن</div>
+      <div class="eg">
+        <button class="eb" onclick="sendEmoji('👍','أفهم')">👍<span>أفهم</span></button>
+        <button class="eb" onclick="sendEmoji('🤔','لا أفهم')">🤔<span>لا أفهم</span></button>
+        <button class="eb" onclick="sendEmoji('🐢','أبطئ')">🐢<span>أبطئ</span></button>
+        <button class="eb" onclick="sendEmoji('🚀','أسرع')">🚀<span>أسرع</span></button>
+        <button class="eb" onclick="sendEmoji('👏','ممتاز')">👏<span>ممتاز</span></button>
+        <button class="eb" onclick="sendEmoji('❓','سؤال')">❓<span>سؤال</span></button>
+        <button class="eb" onclick="sendEmoji('💡','فكرة')">💡<span>فكرة</span></button>
+        <button class="eb" onclick="sendEmoji('☕','استراحة')">☕<span>استراحة</span></button>
+      </div>
+      <div id="e-sent" style="display:none;margin-top:13px;padding:8px 13px;background:rgba(52,211,153,.1);border-radius:9px;font-size:12.5px;color:var(--mint);text-align:center"></div>
+      <div style="font-size:10.5px;opacity:.4;margin-top:14px;text-align:center">آخر ما أرسلته:</div>
+      <div id="e-log" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;justify-content:center"></div>
+    </div>
+    <div class="tpane" id="tn" style="padding:13px;flex-direction:column;gap:9px">
+      <div style="font-size:11.5px;opacity:.55">📝 ملاحظاتك تُحفظ تلقائياً في الجلسة</div>
+      <textarea id="my-notes" style="width:100%;flex:1;min-height:200px;padding:11px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-family:'Cairo',sans-serif;color:#fff;background:rgba(255,255,255,.035);resize:none;text-align:right;line-height:1.8" placeholder="دوّن ملاحظاتك..."></textarea>
+      <div style="display:flex;gap:7px">
+        <button class="btn-s" onclick="navigator.clipboard.writeText(document.getElementById('my-notes').value).then(()=>toast('تم النسخ 📋','ok'))">📋 نسخ</button>
+        <button class="btn-s" style="color:var(--rose)" onclick="if(confirm('مسح؟')){document.getElementById('my-notes').value='';toast('تم','inf')}">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: TRAINER -->
+<div class="panel w560" id="ptr">
+  <div class="ph" style="background:linear-gradient(135deg,#1E293B,#334155)"><div><div class="ph-t">🎓 لوحة المدرب</div><div class="ph-s">إدارة الجلسة التدريبية الكاملة</div></div><button class="px" onclick="closeP()">✕</button></div>
+  <div style="display:flex;flex-direction:column;height:calc(100vh - 68px)">
+    <div class="tabs">
+      <button class="tab on" onclick="swTr('to',this)">📈 عامة</button>
+      <button class="tab" onclick="swTr('tqs',this)">❓ أسئلة</button>
+      <button class="tab" onclick="swTr('tpl',this)">📊 تصويت</button>
+      <button class="tab" onclick="swTr('tres',this)">🏆 نتائج</button>
+    </div>
+    <div class="ttab on" id="to">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px">
+        <div class="tstat"><div class="tstat-n" id="t-par">0</div><div class="tstat-l">مشاركون</div></div>
+        <div class="tstat"><div class="tstat-n" id="t-qc">0</div><div class="tstat-l">أسئلة</div></div>
+        <div class="tstat"><div class="tstat-n" id="t-pre">—</div><div class="tstat-l">متوسط القبلي</div></div>
+        <div class="tstat"><div class="tstat-n" id="t-post">—</div><div class="tstat-l">متوسط البعدي</div></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:7px">⚡ تفاعلات حية</div>
+      <div id="t-emj" style="display:flex;flex-wrap:wrap;gap:5px;min-height:38px;padding:7px;background:rgba(255,255,255,.025);border-radius:9px;border:1px solid var(--line);margin-bottom:13px"><span style="font-size:11px;opacity:.35;align-self:center">لا تفاعلات بعد...</span></div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:7px">⏱️ مؤقت الجلسة</div>
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:13px">
+        <div id="timer" style="font-size:26px;font-weight:900;color:var(--ice);font-variant-numeric:tabular-nums">00:00:00</div>
+        <button class="btn-s" id="t-tbtn" onclick="toggleTimer()">▶ ابدأ</button>
+        <button class="btn-s" onclick="resetTimer()" style="color:var(--rose)">↺</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:7px">📢 إشعار للمتدربين</div>
+      <div style="display:flex;gap:7px">
+        <input class="inp" id="t-msg" placeholder="رسالة..." style="flex:1;margin:0">
+        <button class="btn-s" onclick="sendNotif()" style="background:var(--blue);color:#fff;border-color:var(--blue);padding:0 13px">إرسال</button>
+      </div>
+    </div>
+    <div class="ttab" id="tqs">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div style="font-size:12.5px;font-weight:700">الأسئلة الواردة</div><button class="btn-s" onclick="S.qs=[];renderFeed();renderTQs();document.getElementById('t-qc').textContent=0;toast('تم','inf')">🗑️ مسح</button></div>
+      <div id="t-qs-l"><div class="empty">لا أسئلة</div></div>
+    </div>
+    <div class="ttab" id="tpl">
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:9px">إنشاء تصويت</div>
+      <input class="inp" id="pq" placeholder="سؤال التصويت...">
+      <input class="inp" class="popt" placeholder="الخيار الأول">
+      <input class="inp" class="popt" placeholder="الخيار الثاني">
+      <input class="inp" class="popt" placeholder="الخيار الثالث (اختياري)">
+      <input class="inp" class="popt" placeholder="الخيار الرابع (اختياري)">
+      <button class="btn btn-p" onclick="launchPoll()" style="background:linear-gradient(135deg,var(--blue),var(--azure))">🚀 إطلاق التصويت</button>
+      <div style="font-size:12px;font-weight:700;margin-top:13px;margin-bottom:7px">نتائج التصويت</div>
+      <div id="poll-res"><div class="empty">لم يُطلق تصويت</div></div>
+    </div>
+    <div class="ttab" id="tres">
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:9px">مقارنة القبلي والبعدي</div>
+      <div id="cmp"></div>
+      <div style="font-size:12.5px;font-weight:700;margin:13px 0 7px">تقييمات الأثر</div>
+      <div id="imp-tr"><div class="empty">لا تقييمات</div></div>
+      <button class="btn-s" style="margin-top:11px;width:100%" onclick="exportReport()">📥 تصدير التقرير</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRAINER BAR -->
+<div id="tbar">
+  <div class="tbar-in">
+    <div class="tbar-av">🎓</div>
+    <div>
+      <div style="height:2px;background:linear-gradient(90deg,transparent,var(--ice),transparent);margin-bottom:9px;border-radius:1px"></div>
+      <div class="tbar-name">مصطفى محمود</div>
+      <div class="tbar-role">أخصائي إداري بمكتب خبرات طيبة للبحوث والدراسات بالمدينة المنورة</div>
+      <div class="tbar-cert">🏅 مدرب دولي معتمد</div>
+    </div>
+    <div class="tbar-pills">
+      <div class="tbar-pill" style="background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.25);color:var(--ice)">📖 مجلة تدبر</div>
+      <div class="tbar-pill" style="background:rgba(29,78,216,.1);border-color:rgba(29,78,216,.25);color:#93C5FD">🏛️ خبرات طيبة</div>
+      <div class="tbar-pill" style="background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.2);color:var(--mint)">📍 المدينة المنورة</div>
+    </div>
+  </div>
+</div>
+<button id="tbar-btn" onclick="toggleTBar()">👤 المدرب</button>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+<!-- NOTIF -->
+<div id="notif"></div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────
+const S={qs:[],emojis:[],impR:[],poll:null,pollVoted:false,preScore:null,postScore:null,timerOn:false,timerSec:0,timerInt:null,tbarOn:false};
+const TOTAL=18; let cur=1,anim=false,panelOpen=false;
+const PANELS={pre:'pp',post:'po',impact:'pi',interact:'pint',trainer:'ptr'};
+
+// ── QUIZ DATA ─────────────────────────────────────────────────
+const QZ=[
+  {q:"ما هي أسهل قاعدة فهرسة دولية للمجلات؟",opts:["Scopus","Web of Science","DOAJ","Emerging Sources"],c:2,exp:"DOAJ هي الأسهل والأنسب كخطوة أولى — مجانية وتقبل 70%+ من المجلات المستوفية"},
+  {q:"ما معنى اختصار DOI؟",opts:["Directory of Online Index","Digital Object Identifier","Database of Open Information","Document Object Interface"],c:1,exp:"DOI = Digital Object Identifier — معرف رقمي دائم لكل مقال يُصدر من CrossRef"},
+  {q:"ما نظام إدارة المجلات المجاني الأكثر انتشاراً؟",opts:["ScholarOne","Editorial Manager","OJS (Open Journal Systems)","Manuscript Central"],c:2,exp:"OJS من PKP مجاني تماماً ومُعتمد من Scopus و DOAJ — الأفضل للمجلات العربية"},
+  {q:"ما الذي يقيسه Impact Factor للمجلة؟",opts:["عدد المقالات المنشورة","متوسط الاقتباسات لمقالات سنتين","عدد أعضاء هيئة التحرير","نسبة القبول"],c:1,exp:"IF = متوسط اقتباسات مقالات السنتين الماضيتين — يُحسب سنوياً من Clarivate (JCR)"},
+  {q:"ما الحد الأدنى لنسبة أعضاء هيئة التحرير الدوليين؟",opts:["5%","10%","20%","50%"],c:2,exp:"تشترط Scopus وWoS 20%+ من أعضاء هيئة التحرير من خارج البلد الأصلي للمجلة"},
+  {q:"ما منظمة أخلاقيات النشر الدولية؟",opts:["ISSN","COPE","CrossRef","DOAJ"],c:1,exp:"COPE = Committee on Publication Ethics — الانضمام إليها شرط للفهرسة الدولية"},
+  {q:"ما أقصى نسبة تشابه مقبولة في Turnitin؟",opts:["5%","10%","20%","35%"],c:2,exp:"أقل من 20% (عدا المراجع) — بعض المجلات المتميزة تشترط أقل من ذلك"},
+  {q:"ما معنى Double Blind Peer Review؟",opts:["المحكّم يعرف المؤلف فقط","لا يعرف أي منهما هوية الآخر","المؤلف يعرف المحكّم فقط","كلاهما يعرفان هوية الآخر"],c:1,exp:"التعمية المزدوجة: لا يعرف المحكّم اسم المؤلف ولا المؤلف اسم المحكّم"},
+  {q:"ما CiteScore ومَن يُصدره؟",opts:["مقياس WoS من Clarivate","مقياس Scopus لاقتباسات 4 سنوات","نسبة قبول المقالات","مؤشر جودة هيئة التحرير"],c:1,exp:"CiteScore هو مقياس Scopus (Elsevier) — يحسب متوسط الاقتباسات على 4 سنوات"},
+  {q:"ما المسار الصحيح للوصول لـ Web of Science SCIE؟",opts:["SCIE مباشرة","DOAJ ← ESCI ← SCIE","Scopus أولاً ثم SCIE","ليس هناك مسار محدد"],c:1,exp:"المسار: DOAJ → ESCI (Emerging) → SSCI/SCIE — كل مرحلة تُقوّي التالية"}
+];
+
+const IMP_DIMS=[
+  {id:'know',lbl:'المعرفة بقواعد الفهرسة',ico:'📚'},
+  {id:'skill',lbl:'القدرة على تطبيق المتطلبات',ico:'🛠️'},
+  {id:'conf',lbl:'الثقة في بناء مجلة عالمية',ico:'💪'},
+  {id:'road',lbl:'فهم خارطة الطريق',ico:'🗺️'},
+  {id:'mot',lbl:'الدافعية للتطبيق',ico:'🚀'},
+  {id:'overall',lbl:'التقييم العام للدورة',ico:'⭐'},
+];
+const impScores={};let recVal=null;
+
+// ── SLIDE ENGINE ─────────────────────────────────────────────
+function buildDots(){
+  const el=document.getElementById('dots');
+  for(let i=1;i<=TOTAL;i++){const d=document.createElement('div');d.className='ndot'+(i===1?' on':'');d.onclick=()=>goTo(i);el.appendChild(d);}
+}
+function updateNav(){
+  document.getElementById('ncnt').textContent=cur+' / '+TOTAL;
+  document.getElementById('slide-lbl').textContent=cur+' / '+TOTAL;
+  document.getElementById('pbtn').disabled=cur===1;
+  document.getElementById('nbtn2').disabled=cur===TOTAL;
+  document.querySelectorAll('.ndot').forEach((d,i)=>d.classList.toggle('on',i+1===cur));
+  const pct=(cur-1)/(TOTAL-1);
+  document.getElementById('pbar').style.transform=`scaleX(${pct})`;
+  if(cur===TOTAL&&!S.tbarOn){S.tbarOn=true;document.getElementById('tbar').classList.add('show');document.getElementById('tbar-btn').textContent='✕ إغلاق';document.getElementById('tbar-btn').style.color='var(--ice)';}
+}
+function goTo(n){
+  if(anim||n===cur||n<1||n>TOTAL||panelOpen)return;
+  anim=true;
+  const old=document.getElementById('s'+cur),nw=document.getElementById('s'+n);
+  old.classList.add('exit');old.classList.remove('active');
+  setTimeout(()=>{old.classList.remove('exit');nw.classList.add('active');cur=n;updateNav();setTimeout(()=>{anim=false;},600);},120);
+}
+function go(d){goTo(cur+d);}
+function toggleFS(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();document.querySelector('#hud-left .hud-pill:last-child').textContent='✕ خروج';}else{document.exitFullscreen();document.querySelector('#hud-left .hud-pill:last-child').textContent='⛶ ملء الشاشة';}}
+
+// ── ACCORDION ─────────────────────────────────────────────────
+function toggleAcc(h){const i=h.parentElement,was=i.classList.contains('open');i.parentElement.querySelectorAll('.acc-i.open').forEach(x=>x.classList.remove('open'));if(!was)i.classList.add('open');}
+
+// ── PANEL ─────────────────────────────────────────────────────
+let activePnl=null;
+function openP(name){closeP();document.getElementById(PANELS[name]).classList.add('open');document.getElementById('overlay').classList.add('on');panelOpen=true;activePnl=name;if(name==='post'&&S.preScore!==null){document.getElementById('pre-rem').style.display='block';document.getElementById('pre-rem').textContent='نتيجتك القبلية: '+S.preScore+'% — لنرَ كم تقدمت!';}}
+function closeP(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));document.getElementById('overlay').classList.remove('on');panelOpen=false;activePnl=null;}
+
+// ── TABS ─────────────────────────────────────────────────────
+function swTab(id,btn){document.querySelectorAll('#pint .tpane').forEach(p=>p.classList.remove('on'));document.querySelectorAll('#pint .tab').forEach(b=>b.classList.remove('on'));document.getElementById(id).classList.add('on');btn.classList.add('on');if(id==='tv')renderPollUser();}
+function swTr(id,btn){document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('#ptr .tab').forEach(b=>b.classList.remove('on'));document.getElementById(id).classList.add('on');btn.classList.add('on');}
+
+// ── QUIZ ─────────────────────────────────────────────────────
+let QS={mode:null,cur:0,ans:{},t0:null};
+function startQ(mode){QS={mode,cur:0,ans:{},t0:Date.now()};const pfx=mode==='pre'?'pre':'post';document.getElementById(pfx+'-in').style.display='none';document.getElementById(pfx+'-qs').style.display='block';renderQ(mode);}
+function renderQ(mode){
+  const pfx=mode==='pre'?'pre':'post',el=document.getElementById(pfx+'-qs');
+  const i=QS.cur,q=QZ[i],pct=Math.round(i/QZ.length*100);
+  el.innerHTML=`<div class="prog-t"><div class="prog-f" style="width:${pct}%"></div></div>
+  <div class="qcard"><div style="display:flex;align-items:center;gap:9px;margin-bottom:9px"><div class="qnum">${i+1}</div><span style="font-size:11px;opacity:.45">سؤال ${i+1} من ${QZ.length}</span></div>
+  <div class="qtxt">${q.q}</div>
+  <div id="opts">${q.opts.map((o,oi)=>`<button class="obt" onclick="pick('${mode}',${i},${oi})">${o}</button>`).join('')}</div>
+  <div class="qfb" id="qfb"></div></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:9px"><button id="nxtq" style="display:none" class="btn-s" onclick="nextQ('${mode}')" style="background:var(--blue);color:#fff;border-color:var(--blue)">${i<QZ.length-1?'التالي ←':'النتيجة 🏆'}</button></div>`;
+}
+function pick(mode,qi,oi){if(QS.ans[qi]!==undefined)return;QS.ans[qi]=oi;const q=QZ[qi];document.querySelectorAll('#opts .obt').forEach((b,i)=>{b.style.pointerEvents='none';if(i===q.c)b.classList.add('ok');else if(i===oi&&i!==q.c)b.classList.add('no');});const fb=document.getElementById('qfb');fb.className='qfb '+(oi===q.c?'ok':'no');fb.textContent=(oi===q.c?'✅ ':'❌ ')+q.exp;fb.style.display='block';document.getElementById('nxtq').style.display='block';}
+function nextQ(mode){QS.cur++;if(QS.cur>=QZ.length)showRes(mode);else renderQ(mode);}
+function showRes(mode){
+  const pfx=mode==='pre'?'pre':'post';document.getElementById(pfx+'-qs').style.display='none';const el=document.getElementById(pfx+'-res');el.style.display='block';
+  const corr=Object.entries(QS.ans).filter(([i,a])=>QZ[i].c===a).length,total=QZ.length,pct=Math.round(corr/total*100);
+  const el2=Math.round((Date.now()-QS.t0)/1000),m=Math.floor(el2/60),s=el2%60;
+  let emoji,msg;if(pct>=80){emoji='🏆';msg='ممتاز! معرفتك بالفهرسة قوية';}else if(pct>=60){emoji='👍';msg='جيد!';}else if(pct>=40){emoji='📚';msg='متوسط — ستستفيد كثيراً من الدورة';}else{emoji='🌱';msg='مبتدئ — هذه الدورة مصممة لك!';}
+  if(mode==='pre'){S.preScore=pct;document.getElementById('t-pre').textContent=pct+'%';}else{S.postScore=pct;document.getElementById('t-post').textContent=pct+'%';updateCmp();}
+  let cmp='';if(mode==='post'&&S.preScore!==null){const d=pct-S.preScore;cmp=`<div class="cmp-pill" style="background:${d>=0?'rgba(52,211,153,.12)':'rgba(251,113,133,.1)'};color:${d>=0?'var(--mint)':'var(--rose)'}">${d>=0?'📈':'📉'} ${d>0?'+':''}${d}%${d>10?' — تقدم رائع! 🎉':d>0?' — تحسن ملحوظ':''}</div>`;}
+  el.innerHTML=`<div class="res-c"><div class="res-e">${emoji}</div><div class="res-s">${pct}%</div><div style="font-size:12.5px;opacity:.6">${corr}/${total} إجابة صحيحة</div><div class="res-m">${msg}</div>${cmp}<div class="res-g"><div class="res-b"><div class="res-n c-mint">${corr}</div><div class="res-l">صحيح</div></div><div class="res-b"><div class="res-n c-rose">${total-corr}</div><div class="res-l">خطأ</div></div><div class="res-b"><div class="res-n c-ice">${m}:${String(s).padStart(2,'0')}</div><div class="res-l">الوقت</div></div></div><button class="btn-s" style="margin-top:9px;width:100%" onclick="document.getElementById('${pfx}-res').style.display='none';document.getElementById('${pfx}-in').style.display='block'">🔄 إعادة</button></div>`;
+  toast(mode==='pre'?`نتيجتك القبلية: ${pct}%`:`نتيجتك البعدية: ${pct}%`,'ok');
+}
+
+// ── IMPACT ────────────────────────────────────────────────────
+function buildImpact(){document.getElementById('imp-items').innerHTML=IMP_DIMS.map(d=>`<div class="imp-row"><div class="imp-lbl">${d.ico} ${d.lbl}</div><div class="stars" id="st-${d.id}">${[1,2,3,4,5].map(n=>`<button class="str" onclick="setIR('${d.id}',${n})">${n}</button>`).join('')}</div></div>`).join('');}
+function setIR(dim,val){impScores[dim]=val;document.querySelectorAll(`#st-${dim} .str`).forEach(b=>b.classList.toggle('on',parseInt(b.textContent)<=val));}
+function setRec(btn,val){recVal=val;document.querySelectorAll('#rec-btns .btn-s').forEach(b=>{b.style.background='';b.style.color='';});btn.style.background='var(--blue)';btn.style.color='#fff';}
+function submitImp(){
+  if(Object.keys(impScores).length<IMP_DIMS.length){toast('قيّم جميع المحاور','wrn');return;}
+  const avg=(Object.values(impScores).reduce((a,b)=>a+b,0)/Object.values(impScores).length).toFixed(1);
+  const r={scores:{...impScores},benefit:document.getElementById('imp-ben').value,improve:document.getElementById('imp-imp').value,recommend:recVal,avg,time:new Date().toLocaleTimeString('ar')};
+  S.impR.push(r);updateImpTr();
+  document.getElementById('imp-form').style.display='none';
+  document.getElementById('imp-res').style.display='block';
+  document.getElementById('imp-res').innerHTML=`<div class="res-c"><div class="res-e">📊</div><div class="res-s">${avg}/5</div><div class="res-m">${avg>=4?'🌟 تأثير عالي جداً':avg>=3?'👍 تأثير جيد':'📈 هناك مجال للتطوير'}</div>${recVal?`<div style="font-size:13px;opacity:.65">توصيتك: <strong style="color:var(--ice)">${recVal}</strong></div>`:''}<button class="btn-s" style="margin-top:11px;width:100%" onclick="document.getElementById('imp-form').style.display='block';document.getElementById('imp-res').style.display='none'">تعديل</button></div>`;
+  toast('شكراً! تم إرسال تقييمك 📊','ok');
+}
+function updateImpTr(){const el=document.getElementById('imp-tr');if(!S.impR.length){el.innerHTML='<div class="empty">لا تقييمات</div>';return;}el.innerHTML=S.impR.map((r,i)=>`<div class="fi"><div class="fi-h"><span class="fi-n">متدرب ${i+1}</span><span style="color:var(--gold);font-weight:700">${r.avg}/5 ⭐</span></div>${r.benefit?`<div class="fi-x">💡 ${r.benefit}</div>`:''}</div>`).join('');}
+
+// ── QUESTIONS ─────────────────────────────────────────────────
+function sendQ(){const txt=document.getElementById('q-txt').value.trim();if(!txt){toast('اكتب سؤالك','wrn');return;}const name=document.getElementById('q-name').value.trim()||'متدرب';const type=document.getElementById('q-type').value;const q={id:Date.now(),name,text:txt,type,likes:0,liked:false,time:new Date().toLocaleTimeString('ar')};S.qs.push(q);document.getElementById('t-par').textContent=new Set(S.qs.map(q=>q.name)).size;document.getElementById('t-qc').textContent=S.qs.length;renderFeed();renderTQs();document.getElementById('q-txt').value='';toast('تم الإرسال ✅','ok');}
+function renderFeed(){const el=document.getElementById('q-feed');if(!S.qs.length){el.innerHTML='<div class="empty">لا أسئلة — كن الأول!</div>';return;}el.innerHTML=S.qs.slice().reverse().map(q=>`<div class="fi"><div class="fi-h"><span class="fi-n">👤 ${q.name}</span><span class="fi-t">${q.type}</span></div><div class="fi-x">${q.text}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><button class="lbtn ${q.liked?'on':''}" onclick="toggleLike(${q.id})">❤️ ${q.likes||'إعجاب'}</button><span style="font-size:10.5px;opacity:.35">${q.time}</span></div></div>`).join('');}
+function renderTQs(){const el=document.getElementById('t-qs-l');if(!S.qs.length){el.innerHTML='<div class="empty">لا أسئلة</div>';return;}el.innerHTML=S.qs.slice().reverse().map(q=>`<div class="fi" style="border-right:3px solid var(--ice)"><div class="fi-h"><span class="fi-n">👤 ${q.name}</span><div style="display:flex;gap:4px"><span class="fi-t">${q.type}</span>${q.likes>0?`<span style="font-size:10.5px;color:var(--rose)">❤️ ${q.likes}</span>`:''}</div></div><div class="fi-x">${q.text}</div><div style="font-size:10px;opacity:.35;margin-top:3px">${q.time}</div></div>`).join('');}
+function toggleLike(id){const q=S.qs.find(q=>q.id===id);if(!q)return;q.liked=!q.liked;q.likes+=q.liked?1:-1;renderFeed();renderTQs();}
+
+// ── EMOJI ─────────────────────────────────────────────────────
+function sendEmoji(e,lbl){S.emojis.push({e,lbl});const m=document.getElementById('e-sent');m.style.display='block';m.textContent=`تم إرسال "${e} ${lbl}" للمدرب!`;setTimeout(()=>m.style.display='none',3000);const log=document.getElementById('e-log');const d=document.createElement('div');d.style.cssText='padding:2px 9px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;font-size:11.5px';d.textContent=`${e} ${lbl}`;log.prepend(d);updateEmojiLive(e,lbl);toast(`أرسلت: ${e} ${lbl}`,'inf');}
+function updateEmojiLive(e,lbl){const el=document.getElementById('t-emj');if(el.querySelector('span'))el.innerHTML='';const d=document.createElement('div');d.style.cssText='padding:2px 9px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);border-radius:16px;font-size:11.5px;animation:fadeUp .3s both';d.textContent=`${e} ${lbl}`;el.prepend(d);if(el.children.length>10)el.removeChild(el.lastChild);}
+
+// ── POLL ─────────────────────────────────────────────────────
+function launchPoll(){const q=document.getElementById('pq').value.trim();if(!q){toast('اكتب سؤال التصويت','wrn');return;}const opts=Array.from(document.querySelectorAll('.popt')).map(i=>i.value.trim()).filter(Boolean);if(opts.length<2){toast('أضف خيارين على الأقل','wrn');return;}S.poll={q,opts,votes:new Array(opts.length).fill(0),total:0};S.pollVoted=false;renderPollRes();renderPollUser();toast('تم إطلاق التصويت 🚀','ok');showNotif('📊 تصويت جديد! افتح غرفة التفاعل → تصويت');}
+function renderPollUser(){const el=document.getElementById('poll-view');if(!S.poll){el.innerHTML='<div class="empty" style="padding:40px 20px">انتظر حتى يُطلق المدرب تصويتاً</div>';return;}const p=S.poll;if(!S.pollVoted){el.innerHTML=`<div style="font-size:13.5px;font-weight:700;margin-bottom:11px">📊 ${p.q}</div>${p.opts.map((o,i)=>`<button class="popt" onclick="castVote(${i})">${o}</button>`).join('')}`;}else{el.innerHTML=`<div style="font-size:13.5px;font-weight:700;margin-bottom:9px">📊 ${p.q}</div><div style="font-size:11.5px;opacity:.45;margin-bottom:9px">أصوات: ${p.total}</div>${p.opts.map((o,i)=>{const pct=p.total>0?Math.round(p.votes[i]/p.total*100):0;return`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${o}</span><strong>${pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--azure)"></div></div></div>`;}).join('')}<div style="text-align:center;font-size:12px;color:var(--mint);margin-top:7px">✅ تم تسجيل صوتك</div>`;}}
+function castVote(i){if(S.pollVoted||!S.poll)return;S.poll.votes[i]++;S.poll.total++;S.pollVoted=true;renderPollUser();renderPollRes();toast('تم تسجيل صوتك ✅','ok');}
+function renderPollRes(){const el=document.getElementById('poll-res');if(!S.poll){el.innerHTML='<div class="empty">لم يُطلق تصويت</div>';return;}const p=S.poll;el.innerHTML=`<div style="font-size:12px;font-weight:700;margin-bottom:7px">${p.q}</div><div style="font-size:11px;opacity:.45;margin-bottom:7px">أصوات: ${p.total}</div>${p.opts.map((o,i)=>{const pct=p.total>0?Math.round(p.votes[i]/p.total*100):0;return`<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px"><span>${o}</span><strong>${p.votes[i]} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;}).join('')}`;}
+
+// ── TIMER ─────────────────────────────────────────────────────
+function toggleTimer(){S.timerOn=!S.timerOn;document.getElementById('t-tbtn').textContent=S.timerOn?'⏸ إيقاف':'▶ ابدأ';if(S.timerOn){S.timerInt=setInterval(()=>{S.timerSec++;const h=Math.floor(S.timerSec/3600),m=Math.floor(S.timerSec%3600/60),s=S.timerSec%60;document.getElementById('timer').textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');},1000);}else clearInterval(S.timerInt);}
+function resetTimer(){clearInterval(S.timerInt);S.timerOn=false;S.timerSec=0;document.getElementById('timer').textContent='00:00:00';document.getElementById('t-tbtn').textContent='▶ ابدأ';}
+
+// ── NOTIF ─────────────────────────────────────────────────────
+function sendNotif(){const msg=document.getElementById('t-msg').value.trim();if(!msg)return;showNotif('📢 '+msg);document.getElementById('t-msg').value='';toast('تم الإرسال ✅','ok');}
+function showNotif(msg){const el=document.getElementById('notif');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',5000);}
+
+// ── CMP CHART ─────────────────────────────────────────────────
+function updateCmp(){const el=document.getElementById('cmp');if(S.preScore===null&&S.postScore===null){el.innerHTML='<div class="empty">لا بيانات</div>';return;}const pre=S.preScore||0,post=S.postScore||0,diff=post-pre;el.innerHTML=`<div style="background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:13px"><div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>القبلي</span><strong>${pre}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pre}%;background:var(--muted)"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>البعدي</span><strong>${post}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${post}%"></div></div></div><div style="text-align:center;margin-top:9px;font-size:13px;font-weight:700;color:${diff>=0?'var(--mint)':'var(--rose)'}">📈 ${diff>=0?'+':''}${diff}%</div></div>`;}
+
+// ── EXPORT ────────────────────────────────────────────────────
+function exportReport(){const t=`تقرير جلسة دورة الفهرسة\n=========================\nالتاريخ: ${new Date().toLocaleString('ar')}\nالقبلي: ${S.preScore!==null?S.preScore+'%':'لم يُجرَ'}\nالبعدي: ${S.postScore!==null?S.postScore+'%':'لم يُجرَ'}\nالتحسن: ${S.preScore&&S.postScore?(S.postScore-S.preScore)+'%':'غير محسوب'}\nالأسئلة: ${S.qs.length}\nتقييمات الأثر: ${S.impR.length}\nتفاعلات: ${S.emojis.length}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='تقرير-دورة-الفهرسة.txt';a.click();toast('تم التصدير 📥','ok');}
+
+// ── TRAINER BAR ───────────────────────────────────────────────
+function toggleTBar(){S.tbarOn=!S.tbarOn;document.getElementById('tbar').classList.toggle('show',S.tbarOn);const btn=document.getElementById('tbar-btn');btn.textContent=S.tbarOn?'✕ إغلاق':'👤 المدرب';btn.style.color=S.tbarOn?'var(--ice)':'rgba(255,255,255,.4)';}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg,type='ok'){const t=document.createElement('div');t.className=`toast ${type}`;t.textContent=msg;document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),3500);}
+
+// ── KEYBOARD + TOUCH ──────────────────────────────────────────
+document.addEventListener('keydown',e=>{if(panelOpen){if(e.key==='Escape')closeP();return;}if(e.key==='ArrowLeft'||e.key==='ArrowDown')go(1);else if(e.key==='ArrowRight'||e.key==='ArrowUp')go(-1);else if(e.key==='Home')goTo(1);else if(e.key==='End')goTo(TOTAL);});
+let tx=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50)go(d>0?1:-1);});
+
+// ── INIT ─────────────────────────────────────────────────────
+buildDots();
+buildImpact();
+renderFeed();
+renderPollUser();
+renderTQs();
+updateCmp();
+updateNav();
+</script>
+</body>
+</html>
